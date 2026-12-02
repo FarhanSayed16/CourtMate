@@ -306,8 +306,8 @@
 
 ### Phase 24: Viva Defense Readiness & Final Definition of Done
 - **Sub-phase 24.1 — Professor Viva Preparation**
-  - [ ] Review crisp explanations for: 3 collections vs 4 (embedded venue + booking snapshots), MongoDB/Express vs Firebase, atomic unique partial index (`11000` → `409`), live-status JWT check in `protect`, and string `YYYY-MM-DD`/`HH:mm` + `TZ=Asia/Kolkata`.
+  - [x] Prepared code-accurate viva Q&A and 11-step demo reference in [Viva_and_Demo_Guide_Lite.md](./Viva_and_Demo_Guide_Lite.md) covering: 3 collections vs 4 (embedded venue + booking snapshots), MongoDB/Express vs Firebase, atomic unique partial index (`11000` → `409`), live-status JWT check in `protect`, and string `YYYY-MM-DD`/`HH:mm` + `TZ=Asia/Kolkata`.
 - **Sub-phase 24.2 — Final Hygiene & Git Sign-Off**
   - [x] Verify `.env` is NOT committed, all secrets use `.env.example`, and Postman collection is exported in `postman/`.
-  - [x] Create clean initial Git commit with `.env` untracked, and confirm remaining live Atlas / demo items in [CourtMate_Final_Plan_Lite.md](../CourtMate_Final_Plan_Lite.md) Section 18 (Definition of Done) before presentation.
-- **Phase 24 Checkpoint:** Full codebase, Postman suite, self-checks, and documentation are built and ready for DB connection and demo rehearsal.
+  - [x] Create clean Git commit history with `.env` untracked; confirm remaining live Atlas `MONGO_URI` (Phase 2.1) & Atlas demo run (Phase 23.1) once credentials are added.
+- **Phase 24 Checkpoint:** Viva guide, codebase, Postman suite, E2E checks, diagrams, and 13 screenshots are complete; only Atlas `MONGO_URI` provisioning and live Atlas rehearsal remain.
