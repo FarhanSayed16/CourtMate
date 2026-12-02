@@ -39,14 +39,16 @@ Run this before every demo or after running integration tests to reset `users`, 
 npm run seed
 ```
 
-### Seeded Demo Logins
-| Role | Email | Password | Status |
+### Seeded Demo Logins (All Use Password `Password123`)
+| Role | Login ID (Email) | Password | Status |
 |---|---|---|---|
-| **Admin** | `admin@courtmate.com` | `Admin@123` | `active` |
-| **Approved Owner** | `arjun@courtmate.com` | `Owner@123` | `active` |
-| **Approved Owner 2** | `neha@courtmate.com` | `Owner@123` | `active` |
-| **Pending Owner** | `rohan@courtmate.com` | `Owner@123` | `pending` |
-| **Players** | `rahul@mail.com`, `priya@mail.com`, `kabir@mail.com` | `Player@123` | `active` |
+| **Admin** | `admin@courtmate.com` | `Password123` | `active` |
+| **Approved Owner 1** | `owner@courtmate.com` | `Password123` | `active` |
+| **Approved Owner 2** | `owner2@courtmate.com` | `Password123` | `active` |
+| **Pending Owner** | `pending.owner@courtmate.com` | `Password123` | `pending` |
+| **Player 1** | `player@courtmate.com` | `Password123` | `active` |
+| **Player 2** | `player2@courtmate.com` | `Password123` | `active` |
+| **Player 3** | `player3@courtmate.com` | `Password123` | `active` |
 
 ---
 

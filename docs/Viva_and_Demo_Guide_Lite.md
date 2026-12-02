@@ -15,11 +15,11 @@ CourtMate is a full-stack sports court booking platform built with **Node.js, Ex
 
 | Role | Email | Password | Initial Status |
 |---|---|---|---|
-| **Admin** | `admin@courtmate.com` | `Admin@123` | `active` |
-| **Approved Owner 1** | `arjun@courtmate.com` | `Owner@123` | `active` |
-| **Approved Owner 2** | `neha@courtmate.com` | `Owner@123` | `active` |
-| **Pending Owner** | `rohan@courtmate.com` | `Owner@123` | `pending` |
-| **Players (×3)** | `rahul@mail.com`, `priya@mail.com`, `kabir@mail.com` | `Player@123` | `active` |
+| **Admin** | `admin@courtmate.com` | `Password123` | `active` |
+| **Approved Owner 1** | `owner@courtmate.com` | `Password123` | `active` |
+| **Approved Owner 2** | `owner2@courtmate.com` | `Password123` | `active` |
+| **Pending Owner** | `pending.owner@courtmate.com` | `Password123` | `pending` |
+| **Players (×3)** | `player@courtmate.com`, `player2@courtmate.com`, `player3@courtmate.com` | `Password123` | `active` |
 
 ---
 
@@ -31,9 +31,9 @@ Before starting, make sure `.env` has your live `MONGO_URI`, then run `npm run s
 2. **Owner Registration (`pending`)**: In a second browser window, register a new Owner on `#!/register` → lands on `#!/owner` showing the amber *"Account Awaiting Admin Approval"* banner with `+ Add New Court` locked (`status: 'pending'`).
 3. **Admin Approval**: Switch back to Admin window → click **Approve** on the pending owner in the Users table (`PATCH /api/admin/users/:id/approve`).
 4. **Owner Refresh & Add Court**: Refresh the Owner window (`AuthService.refreshMe()` calls `GET /api/auth/me`) → pending banner clears → open **Add New Court**, note the live daily slot preview, and create a court (`POST /api/owner/courts`).
-5. **Player Search & Discovery**: Log in as `rahul@mail.com` → search courts by sport, city, and price (`GET /api/courts`, `GET /api/courts/cities`) → open a court detail page.
+5. **Player Search & Discovery**: Log in as `player@courtmate.com` → search courts by sport, city, and price (`GET /api/courts`, `GET /api/courts/cities`) → open a court detail page.
 6. **Player Books a Slot**: Pick tomorrow's date, select `18:00–19:00`, review the live price summary, and confirm (`POST /api/bookings` → `201`) → redirects to `#!/player`.
-7. **Double-Booking Prevention (`409`)**: Open the same court and date as a second player (`priya@mail.com`) → `18:00–19:00` is locked/greyed out. Send the duplicate `POST /api/bookings` request in Postman (`postman/CourtMate.postman_collection.json`) to demonstrate HTTP `409 Conflict`.
+7. **Double-Booking Prevention (`409`)**: Open the same court and date as a second player (`player2@courtmate.com`) → `18:00–19:00` is locked/greyed out. Send the duplicate `POST /api/bookings` request in Postman (`postman/CourtMate.postman_collection.json`) to demonstrate HTTP `409 Conflict`.
 8. **Cancel & Automatic Re-Release**: In Player 1's dashboard, click **Cancel** → confirm in the Bootstrap modal (`PATCH /api/bookings/:id/cancel`) → reload Player 2's court page to show `18:00–19:00` is green/available again.
 9. **Owner Booking Feed**: Log in as the court's owner → show the booking & cancellation records in **Bookings on My Courts** (`GET /api/owner/bookings`) with date filtering.
 10. **Admin Block & Live Revocation**: In Admin Console, click **Block** on a test user (`PATCH /api/admin/users/:id/block`) → show that logging in fails with `403`, and an already-logged-in user's next API call returns `403` and logs out cleanly.

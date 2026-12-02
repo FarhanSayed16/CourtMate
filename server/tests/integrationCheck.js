@@ -83,18 +83,18 @@ test('1-4: Auth register, duplicate email 409, admin escalation blocked, wrong p
   assert.equal(dup.status, 409);
 
   const badPass = await api('POST', '/auth/login', {
-    body: { email: 'rahul@mail.com', password: 'wrong' }
+    body: { email: 'player@courtmate.com', password: 'wrong' }
   });
   assert.equal(badPass.status, 401);
 
   const loginP = await api('POST', '/auth/login', {
-    body: { email: 'rahul@mail.com', password: 'Player@123' }
+    body: { email: 'player@courtmate.com', password: 'Password123' }
   });
   assert.equal(loginP.status, 200);
   playerToken = loginP.json.data.token;
 
   const loginO = await api('POST', '/auth/login', {
-    body: { email: 'rohan@courtmate.com', password: 'Owner@123' }
+    body: { email: 'pending.owner@courtmate.com', password: 'Password123' }
   });
   assert.equal(loginO.status, 200);
   assert.equal(loginO.json.data.user.status, 'pending');
@@ -102,14 +102,14 @@ test('1-4: Auth register, duplicate email 409, admin escalation blocked, wrong p
   pendingOwnerId = loginO.json.data.user._id;
 
   const loginA = await api('POST', '/auth/login', {
-    body: { email: 'admin@courtmate.com', password: 'Admin@123' }
+    body: { email: 'admin@courtmate.com', password: 'Password123' }
   });
   assert.equal(loginA.status, 200);
   adminToken = loginA.json.data.token;
 
   const me = await api('GET', '/auth/me', { token: playerToken });
   assert.equal(me.status, 200);
-  assert.equal(me.json.data.email, 'rahul@mail.com');
+  assert.equal(me.json.data.email, 'player@courtmate.com');
 });
 
 test('5-8: Pending owner 403, admin approves owner -> 201 create court, role guard 403, no token 401', async () => {
@@ -208,7 +208,7 @@ test('9-14: Public search/cities/detail/slots, atomic double-booking 409, past 4
   assert.equal(rebook.status, 201);
 
   const loginActiveOwner = await api('POST', '/auth/login', {
-    body: { email: 'arjun@courtmate.com', password: 'Owner@123' }
+    body: { email: 'owner@courtmate.com', password: 'Password123' }
   });
   ownerToken = loginActiveOwner.json.data.token;
 
@@ -266,7 +266,7 @@ test('15-16 + remaining endpoints: Profile, Owner CRUD/bookings, Admin users/blo
   assert.equal(block.json.data.status, 'blocked');
 
   const blockedLogin = await api('POST', '/auth/login', {
-    body: { email: 'rohan@courtmate.com', password: 'Owner@123' }
+    body: { email: 'pending.owner@courtmate.com', password: 'Password123' }
   });
   assert.equal(blockedLogin.status, 403);
 

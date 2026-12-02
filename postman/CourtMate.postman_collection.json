@@ -23,7 +23,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Player\",\n  \"email\": \"testplayer@mail.com\",\n  \"password\": \"Player@123\",\n  \"phone\": \"9876543219\",\n  \"role\": \"player\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Player\",\n  \"email\": \"testplayer@courtmate.com\",\n  \"password\": \"Password123\",\n  \"phone\": \"9876543219\",\n  \"role\": \"player\"\n}" },
             "url": "{{baseUrl}}/auth/register"
           }
         },
@@ -33,7 +33,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Owner\",\n  \"email\": \"testowner@mail.com\",\n  \"password\": \"Owner@123\",\n  \"phone\": \"9811111199\",\n  \"role\": \"owner\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Owner\",\n  \"email\": \"testowner@courtmate.com\",\n  \"password\": \"Password123\",\n  \"phone\": \"9811111199\",\n  \"role\": \"owner\"\n}" },
             "url": "{{baseUrl}}/auth/register"
           }
         },
@@ -43,7 +43,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"email\": \"rahul@mail.com\",\n  \"password\": \"Player@123\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"player@courtmate.com\",\n  \"password\": \"Password123\"\n}" },
             "url": "{{baseUrl}}/auth/login"
           }
         },
@@ -53,7 +53,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"email\": \"arjun@courtmate.com\",\n  \"password\": \"Owner@123\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"owner@courtmate.com\",\n  \"password\": \"Password123\"\n}" },
             "url": "{{baseUrl}}/auth/login"
           }
         },
@@ -63,7 +63,7 @@
           "request": {
             "method": "POST",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@courtmate.com\",\n  \"password\": \"Admin@123\"\n}" },
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@courtmate.com\",\n  \"password\": \"Password123\"\n}" },
             "url": "{{baseUrl}}/auth/login"
           }
         },

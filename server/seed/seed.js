@@ -24,20 +24,16 @@ async function seedData() {
   ]);
   await Promise.all([User.syncIndexes(), Court.syncIndexes(), Booking.syncIndexes()]);
 
-  const [adminHash, ownerHash, playerHash] = await Promise.all([
-    bcrypt.hash('Admin@123', 10),
-    bcrypt.hash('Owner@123', 10),
-    bcrypt.hash('Player@123', 10)
-  ]);
+  const passwordHash = await bcrypt.hash('Password123', 10);
 
   const users = await User.insertMany([
-    { name: 'Platform Admin', email: 'admin@courtmate.com', passwordHash: adminHash, phone: '9800000001', role: 'admin', status: 'active' },
-    { name: 'Arjun Verma', email: 'arjun@courtmate.com', passwordHash: ownerHash, phone: '9811111101', role: 'owner', status: 'active' },
-    { name: 'Neha Kulkarni', email: 'neha@courtmate.com', passwordHash: ownerHash, phone: '9811111102', role: 'owner', status: 'active' },
-    { name: 'Rohan Desai', email: 'rohan@courtmate.com', passwordHash: ownerHash, phone: '9811111103', role: 'owner', status: 'pending' },
-    { name: 'Rahul Mehta', email: 'rahul@mail.com', passwordHash: playerHash, phone: '9876543210', role: 'player', status: 'active' },
-    { name: 'Priya Nair', email: 'priya@mail.com', passwordHash: playerHash, phone: '9876543211', role: 'player', status: 'active' },
-    { name: 'Kabir Sharma', email: 'kabir@mail.com', passwordHash: playerHash, phone: '9876543212', role: 'player', status: 'active' }
+    { name: 'Platform Admin', email: 'admin@courtmate.com', passwordHash, phone: '9800000001', role: 'admin', status: 'active' },
+    { name: 'Arjun Verma', email: 'owner@courtmate.com', passwordHash, phone: '9811111101', role: 'owner', status: 'active' },
+    { name: 'Neha Kulkarni', email: 'owner2@courtmate.com', passwordHash, phone: '9811111102', role: 'owner', status: 'active' },
+    { name: 'Rohan Desai', email: 'pending.owner@courtmate.com', passwordHash, phone: '9811111103', role: 'owner', status: 'pending' },
+    { name: 'Rahul Mehta', email: 'player@courtmate.com', passwordHash, phone: '9876543210', role: 'player', status: 'active' },
+    { name: 'Priya Nair', email: 'player2@courtmate.com', passwordHash, phone: '9876543211', role: 'player', status: 'active' },
+    { name: 'Kabir Sharma', email: 'player3@courtmate.com', passwordHash, phone: '9876543212', role: 'player', status: 'active' }
   ]);
 
   const [, owner1, owner2, , player1, player2] = users;

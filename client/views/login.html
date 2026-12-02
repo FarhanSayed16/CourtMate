@@ -3,7 +3,20 @@
     <div class="col-md-7 col-lg-5">
       <div class="cm-card p-4 p-md-5">
         <div class="text-center mb-4">
-          <span class="cm-brand-mark mb-3"><i class="bi bi-trophy-fill"></i></span>
+          <svg class="cm-brand-svg mb-3" width="44" height="44" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="cmLoginLogoGrad" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#21002F"/>
+                <stop offset="100%" stop-color="#15210D"/>
+              </linearGradient>
+            </defs>
+            <rect width="38" height="38" rx="11" fill="url(#cmLoginLogoGrad)"/>
+            <rect x="8.5" y="7" width="21" height="24" rx="3" stroke="#FCFBF8" stroke-width="1.75"/>
+            <line x1="6.5" y1="19" x2="31.5" y2="19" stroke="#E3EBDD" stroke-width="1.75" stroke-linecap="round"/>
+            <line x1="19" y1="7" x2="19" y2="31" stroke="#FCFBF8" stroke-opacity="0.45" stroke-width="1.2"/>
+            <path d="M13.5 25.5C15.8 19.5 19.5 15.5 24 12.8" stroke="#E3EBDD" stroke-width="1.75" stroke-linecap="round"/>
+            <circle cx="24.4" cy="12.5" r="2.3" fill="#FCFBF8"/>
+          </svg>
           <h2 class="h4 fw-bold mb-1">Welcome back</h2>
           <p class="text-muted small mb-0">Log in to manage bookings or courts</p>
         </div>
@@ -15,7 +28,7 @@
         <form ng-submit="submitLogin()" novalidate>
           <div class="mb-3">
             <label class="form-label fw-medium small">Email Address</label>
-            <input type="email" class="form-control" ng-model="form.email" placeholder="you@example.com" required>
+            <input type="email" class="form-control" ng-model="form.email" placeholder="player@courtmate.com" required>
           </div>
 
           <div class="mb-4">

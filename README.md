@@ -73,11 +73,11 @@ TZ=Asia/Kolkata
 npm run seed
 ```
 
-**Seeded Demo Credentials:**
-- **Admin:** `admin@courtmate.com` / `Admin@123`
-- **Approved Owners:** `arjun@courtmate.com`, `neha@courtmate.com` / `Owner@123`
-- **Pending Owner:** `rohan@courtmate.com` / `Owner@123`
-- **Players:** `rahul@mail.com`, `priya@mail.com`, `kabir@mail.com` / `Player@123`
+**Seeded Demo Credentials (All Passwords: `Password123`):**
+- **Admin:** `admin@courtmate.com` / `Password123`
+- **Approved Owners:** `owner@courtmate.com`, `owner2@courtmate.com` / `Password123`
+- **Pending Owner:** `pending.owner@courtmate.com` / `Password123`
+- **Players:** `player@courtmate.com`, `player2@courtmate.com`, `player3@courtmate.com` / `Password123`
 
 ### 4. Run the Application
 ```bash
