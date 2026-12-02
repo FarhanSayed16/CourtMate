@@ -1,75 +1,96 @@
 <div class="cm-view-enter">
-  <!-- Hero Section -->
+  <!-- Editorial Split Hero Section -->
   <section class="cm-hero py-5">
-    <div class="container py-lg-4">
-      <div class="row justify-content-center text-center">
-        <div class="col-lg-9">
+    <div class="container py-lg-3">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-7">
           <span class="cm-hero-pill mb-3">
-            <i class="bi bi-lightning-charge-fill"></i> Instant Slot Confirmation
+            <i class="bi bi-stars"></i> Curated Venues · Instant Slot Lock
           </span>
-          <h1 class="display-5 fw-bold mb-3">Book Your Game. Play Without Calls.</h1>
-          <p class="lead text-light opacity-75 mb-4">
-            Discover top badminton, tennis, football, and cricket courts across your city. Check live slot availability and book in seconds.
+          <h1 class="cm-hero-title mb-3">
+            Book Your Court,<br><em>Play Without Calls.</em>
+          </h1>
+          <svg width="210" height="12" viewBox="0 0 210 12" fill="none" class="mb-3 d-block">
+            <path d="M2 8.5C58 2 132 1.5 208 6.5" stroke="#21002F" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <p class="lead mb-4" style="color: var(--cm-muted); max-width: 540px;">
+            Discover refined badminton, tennis, football, and cricket spaces across your city. Inspect live availability and reserve in seconds.
           </p>
 
-          <!-- Search Strip -->
-          <form class="cm-search-bar text-start" ng-submit="goSearch()">
+          <!-- Pill Search Strip -->
+          <form class="cm-search-bar" ng-submit="goSearch()">
             <div class="row g-2 align-items-center">
-              <div class="col-md-6">
+              <div class="col-md-5">
                 <div class="input-group">
                   <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
                   <input type="text" class="form-control border-0 shadow-none" ng-model="search.q"
-                         placeholder="Search venue, court, or city...">
+                         placeholder="Venue, court, or city...">
                 </div>
               </div>
               <div class="col-md-4">
-                <select class="form-select border-0 bg-light" ng-model="search.sport">
+                <select class="form-select border-0" style="background-color: var(--cm-cream);" ng-model="search.sport">
                   <option value="">All Sports</option>
                   <option ng-repeat="s in sports" value="{{ s }}">{{ s }}</option>
                 </select>
               </div>
-              <div class="col-md-2 d-grid">
-                <button type="submit" class="btn btn-primary py-2">Find Courts</button>
+              <div class="col-md-3 d-grid">
+                <button type="submit" class="btn btn-primary py-2">
+                  Find Courts <i class="bi bi-arrow-right ms-1"></i>
+                </button>
               </div>
             </div>
           </form>
+        </div>
+
+        <!-- Reference-inspired Arch Frame -->
+        <div class="col-lg-5 d-none d-lg-block">
+          <div class="cm-arch-stage">
+            <div class="cm-arch-frame">
+              <img ng-src="{{ courts[0] ? (courts[0].image || fallbackImage) : fallbackImage }}"
+                   cm-fallback alt="Featured sports court" class="cm-arch-img">
+            </div>
+            <div class="cm-arch-badge">
+              <div class="small fw-bold text-aubergine">Zero Double-Bookings</div>
+              <div class="small text-muted">Atomic DB slot protection</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
   <!-- How It Works -->
-  <section class="py-5 bg-white border-bottom">
+  <section class="py-5 border-bottom" style="background: var(--cm-ivory); border-color: var(--cm-border) !important;">
     <div class="container">
       <div class="row g-4 text-center">
         <div class="col-md-4">
           <div class="p-3">
             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
-                 style="width:52px;height:52px;background:var(--cm-primary-soft);color:var(--cm-primary);">
-              <i class="bi bi-search fs-4"></i>
+                 style="width:54px;height:54px;background:var(--cm-forest-soft);color:var(--cm-forest);">
+              <i class="bi bi-search fs-5"></i>
             </div>
-            <h5 class="fw-bold">1. Search Nearby Courts</h5>
+            <h5 class="fw-bold">01 · Search Nearby Courts</h5>
             <p class="text-muted small mb-0">Filter verified venues by sport, city, and hourly budget.</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="p-3">
             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
-                 style="width:52px;height:52px;background:var(--cm-primary-soft);color:var(--cm-primary);">
-              <i class="bi bi-calendar3 fs-4"></i>
+                 style="width:54px;height:54px;background:var(--cm-aubergine-soft);color:var(--cm-aubergine);">
+              <i class="bi bi-calendar3 fs-5"></i>
             </div>
-            <h5 class="fw-bold">2. Pick a Live Time Slot</h5>
+            <h5 class="fw-bold">02 · Pick a Live Time Slot</h5>
             <p class="text-muted small mb-0">View real-time free and booked slots for any upcoming date.</p>
           </div>
         </div>
         <div class="col-md-4">
           <div class="p-3">
             <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
-                 style="width:52px;height:52px;background:var(--cm-primary-soft);color:var(--cm-primary);">
-              <i class="bi bi-check-circle-fill fs-4"></i>
+                 style="width:54px;height:54px;background:var(--cm-forest-soft);color:var(--cm-forest);">
+              <i class="bi bi-check-circle-fill fs-5"></i>
             </div>
-            <h5 class="fw-bold">3. Confirm &amp; Play</h5>
-            <p class="text-muted small mb-0">Double-booking protection locks your slot instantaneously.</p>
+            <h5 class="fw-bold">03 · Confirm &amp; Play</h5>
+            <p class="text-muted small mb-0">Unique partial-index locking secures your game instantaneously.</p>
           </div>
         </div>
       </div>
@@ -81,11 +102,11 @@
     <div class="container">
       <div class="d-flex justify-content-between align-items-end mb-4">
         <div>
-          <h2 class="h3 fw-bold mb-1">Featured Courts</h2>
-          <p class="text-muted mb-0">Popular courts ready for booking right now</p>
+          <h2 class="h2 fw-bold mb-1">Featured Courts</h2>
+          <p class="text-muted mb-0">Handpicked active courts ready to reserve</p>
         </div>
         <a href="#!/courts" class="btn btn-outline-primary btn-sm">
-          View All <i class="bi bi-arrow-right ms-1"></i>
+          Explore All <i class="bi bi-arrow-right ms-1"></i>
         </a>
       </div>
 
@@ -112,7 +133,7 @@
             <div class="p-3 d-flex flex-column flex-grow-1">
               <h5 class="fw-bold mb-1">{{ c.name }}</h5>
               <div class="text-muted small mb-2">
-                <i class="bi bi-geo-alt-fill text-success me-1"></i>{{ c.venueName }} · {{ c.city }}
+                <i class="bi bi-geo-alt-fill text-aubergine me-1"></i>{{ c.venueName }} · {{ c.city }}
               </div>
               <div class="text-muted small mb-3 tabular-nums">
                 <i class="bi bi-clock me-1"></i>{{ c.openTime }} – {{ c.closeTime }} · {{ c.slotDuration }} min slots
@@ -137,13 +158,12 @@
   <!-- Owner CTA -->
   <section class="pb-4">
     <div class="container">
-      <div class="cm-card p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
-           style="background: linear-gradient(135deg, #ecfdf5, #ffffff); border-color: #bbf7d0;">
+      <div class="cm-owner-banner p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3">
         <div>
-          <h4 class="fw-bold mb-1">Own a Sports Facility or Turf?</h4>
-          <p class="text-muted mb-0">List your courts, manage daily schedules, and eliminate manual phone bookings.</p>
+          <h3 class="cm-serif h2 mb-1">Own a Sports Facility or Turf?</h3>
+          <p class="mb-0 opacity-75">List your courts, manage daily schedules, and eliminate manual phone bookings.</p>
         </div>
-        <a href="#!/register?role=owner" class="btn btn-primary px-4 text-nowrap">
+        <a href="#!/register?role=owner" class="btn btn-light px-4 py-2 text-nowrap fw-bold" style="color: var(--cm-forest);">
           <i class="bi bi-building-add me-1"></i>List Your Court
         </a>
       </div>

@@ -17,14 +17,14 @@
           <div class="row g-2 mb-3">
             <div class="col-6">
               <div class="cm-role-card text-center" ng-class="{ active: form.role === 'player' }" ng-click="setRole('player')">
-                <i class="bi bi-person-walking fs-4 text-success d-block mb-1"></i>
+                <i class="bi bi-person-walking fs-4 text-aubergine d-block mb-1"></i>
                 <div class="fw-semibold small">I'm a Player</div>
                 <div class="text-muted" style="font-size:0.75rem;">Instant court booking</div>
               </div>
             </div>
             <div class="col-6">
               <div class="cm-role-card text-center" ng-class="{ active: form.role === 'owner' }" ng-click="setRole('owner')">
-                <i class="bi bi-building-check fs-4 text-success d-block mb-1"></i>
+                <i class="bi bi-building-check fs-4 text-aubergine d-block mb-1"></i>
                 <div class="fw-semibold small">I'm a Court Owner</div>
                 <div class="text-muted" style="font-size:0.75rem;">Requires admin approval</div>
               </div>
@@ -56,7 +56,7 @@
                 <i class="bi" ng-class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
               </button>
             </div>
-            <div class="form-text" ng-class="{ 'text-success': form.password.length >= 6 }">
+            <div class="form-text" ng-class="{ 'text-forest fw-medium': form.password.length >= 6 }">
               {{ form.password.length >= 6 ? 'Password length looks good.' : 'Minimum 6 characters required.' }}
             </div>
           </div>

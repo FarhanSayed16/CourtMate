@@ -36,12 +36,12 @@
               <div>
                 <h1 class="h3 fw-bold mb-1">{{ court.name }}</h1>
                 <div class="text-muted">
-                  <i class="bi bi-geo-alt-fill text-success me-1"></i>
+                  <i class="bi bi-geo-alt-fill text-aubergine me-1"></i>
                   <strong>{{ court.venueName }}</strong> · {{ court.address }}, {{ court.city }}
                 </div>
               </div>
               <div class="ms-auto text-md-end">
-                <div class="h4 fw-bold text-success mb-0 tabular-nums">₹{{ court.pricePerHour }}<span class="fs-6 text-muted fw-normal">/hr</span></div>
+                <div class="h4 fw-bold text-aubergine mb-0 tabular-nums">₹{{ court.pricePerHour }}<span class="fs-6 text-muted fw-normal">/hr</span></div>
                 <small class="text-muted" ng-if="court.owner">Managed by {{ court.owner.name }}</small>
               </div>
             </div>
@@ -57,7 +57,7 @@
               </div>
               <div class="col-4">
                 <div class="small text-muted">Slot Price</div>
-                <div class="fw-semibold text-success tabular-nums">₹{{ slotPrice() }}</div>
+                <div class="fw-semibold text-forest tabular-nums">₹{{ slotPrice() }}</div>
               </div>
             </div>
 
@@ -70,7 +70,7 @@
               <h6 class="fw-bold mb-2">Amenities</h6>
               <div class="d-flex flex-wrap gap-2">
                 <span class="cm-amenity-chip" ng-repeat="a in court.amenities">
-                  <i class="bi bi-check2-circle text-success"></i>{{ a }}
+                  <i class="bi bi-check2-circle text-forest"></i>{{ a }}
                 </span>
               </div>
             </div>
@@ -81,7 +81,7 @@
       <!-- Right: Sticky Booking Console -->
       <div class="col-lg-5">
         <div class="cm-card p-4 cm-booking-panel">
-          <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check text-success me-2"></i>Select Date &amp; Time Slot</h5>
+          <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check text-aubergine me-2"></i>Select Date &amp; Time Slot</h5>
 
           <div class="mb-3">
             <label class="form-label small fw-medium">Booking Date</label>
@@ -89,8 +89,8 @@
           </div>
 
           <div class="d-flex flex-wrap gap-3 small text-muted mb-3">
-            <span><i class="bi bi-square-fill text-success opacity-50 me-1"></i>Available</span>
-            <span><i class="bi bi-square-fill text-success me-1"></i>Selected</span>
+            <span><i class="bi bi-square-fill me-1" style="color:var(--cm-forest-soft);"></i>Available</span>
+            <span><i class="bi bi-square-fill text-aubergine me-1"></i>Selected</span>
             <span><i class="bi bi-lock-fill text-secondary me-1"></i>Booked / Past</span>
           </div>
 
@@ -129,9 +129,9 @@
               <span class="text-muted">Time Slot</span>
               <strong class="tabular-nums">{{ selectedSlot.startTime }} – {{ selectedSlot.endTime }}</strong>
             </div>
-            <div class="d-flex justify-content-between pt-2 mt-2 border-top border-success-subtle">
+            <div class="d-flex justify-content-between pt-2 mt-2 border-top">
               <span class="fw-semibold">Total Payable</span>
-              <strong class="text-success fs-5 tabular-nums">₹{{ slotPrice() }}</strong>
+              <strong class="text-aubergine fs-5 tabular-nums">₹{{ slotPrice() }}</strong>
             </div>
           </div>
 

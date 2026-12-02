@@ -4,68 +4,58 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>CourtMate — Book Sports Courts Online</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2316a34a'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='white' font-family='sans-serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='4' fill='%2315210d'/%3E%3Ctext x='8' y='12' text-anchor='middle' font-size='10' fill='%23fcfbf8' font-family='serif' font-weight='bold'%3EC%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
   <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-  <!-- Sticky Navigation Bar -->
-  <nav class="navbar navbar-expand-lg navbar-dark cm-navbar sticky-top" ng-controller="NavCtrl">
+  <!-- Sticky Warm Linen Navigation Bar -->
+  <nav class="navbar navbar-expand-lg navbar-light cm-navbar sticky-top" ng-controller="NavCtrl">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 fw-bold" href="#!/" ng-click="closeNav()">
-        <span class="cm-brand-mark"><i class="bi bi-trophy-fill"></i></span>
+        <span class="cm-brand-mark"><i class="bi bi-grid-fill"></i></span>
         <span>CourtMate</span>
       </a>
-      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#cmNavMenu" aria-label="Toggle navigation">
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#cmNavMenu" aria-label="Toggle navigation">
         <span class="navbar-toggler-icon"></span>
       </button>
 
       <div class="collapse navbar-collapse" id="cmNavMenu">
-        <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-lg-1 mt-2 mt-lg-0">
+        <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-1 mt-2 mt-lg-0">
           <li class="nav-item">
-            <a class="nav-link" ng-class="{ active: isActive('/') }" href="#!/" ng-click="closeNav()">
-              <i class="bi bi-house-door me-1"></i>Home
-            </a>
+            <a class="nav-link" ng-class="{ active: isActive('/') }" href="#!/" ng-click="closeNav()">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" ng-class="{ active: isActive('/courts') }" href="#!/courts" ng-click="closeNav()">
-              <i class="bi bi-compass me-1"></i>Browse Courts
-            </a>
+            <a class="nav-link" ng-class="{ active: isActive('/courts') }" href="#!/courts" ng-click="closeNav()">Browse Courts</a>
           </li>
           <li class="nav-item" ng-if="user() && user().role === 'player'">
-            <a class="nav-link" ng-class="{ active: isActive('/player') }" href="#!/player" ng-click="closeNav()">
-              <i class="bi bi-calendar-check me-1"></i>My Bookings
-            </a>
+            <a class="nav-link" ng-class="{ active: isActive('/player') }" href="#!/player" ng-click="closeNav()">My Bookings</a>
           </li>
           <li class="nav-item" ng-if="user() && user().role === 'owner'">
-            <a class="nav-link" ng-class="{ active: isActive('/owner') }" href="#!/owner" ng-click="closeNav()">
-              <i class="bi bi-speedometer2 me-1"></i>Owner Studio
-            </a>
+            <a class="nav-link" ng-class="{ active: isActive('/owner') }" href="#!/owner" ng-click="closeNav()">Owner Studio</a>
           </li>
           <li class="nav-item" ng-if="user() && user().role === 'admin'">
-            <a class="nav-link" ng-class="{ active: isActive('/admin') }" href="#!/admin" ng-click="closeNav()">
-              <i class="bi bi-shield-check me-1"></i>Admin Console
-            </a>
+            <a class="nav-link" ng-class="{ active: isActive('/admin') }" href="#!/admin" ng-click="closeNav()">Admin Console</a>
           </li>
         </ul>
 
         <!-- Right side auth/user controls -->
         <div class="d-flex align-items-center gap-2" ng-if="!user()">
-          <a href="#!/login" class="btn btn-sm btn-outline-light px-3" ng-click="closeNav()">Login</a>
+          <a href="#!/login" class="btn btn-sm btn-outline-primary px-3" ng-click="closeNav()">Login</a>
           <a href="#!/register" class="btn btn-sm btn-primary px-3" ng-click="closeNav()">Sign Up</a>
         </div>
 
         <div class="dropdown" ng-if="user()">
-          <button class="btn btn-sm btn-outline-light dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
-            <i class="bi bi-person-circle"></i>
+          <button class="btn btn-sm cm-user-btn dropdown-toggle d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle text-aubergine"></i>
             <span>{{ user().name }}</span>
-            <span class="badge bg-warning text-dark" ng-if="user().role === 'owner' && user().status === 'pending'">Pending</span>
+            <span class="badge bg-warning text-dark rounded-pill" ng-if="user().role === 'owner' && user().status === 'pending'">Pending</span>
           </button>
-          <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0" style="border-radius:14px;">
             <li class="px-3 py-1 small text-muted text-capitalize">Role: {{ user().role }}</li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="#!/profile" ng-click="closeNav()"><i class="bi bi-person me-2"></i>Profile</a></li>
@@ -87,27 +77,27 @@
   <!-- Reusable Confirmation Modal -->
   <div class="modal fade" id="cmConfirmModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content border-0 shadow-lg" style="border-radius: 14px;">
+      <div class="modal-content border-0 shadow-lg" style="border-radius: 18px;">
         <div class="modal-header border-0 pb-0">
           <h5 class="modal-title fw-bold" id="cmConfirmTitle">Confirm Action</h5>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
         <div class="modal-body text-secondary" id="cmConfirmMessage">Are you sure you want to continue?</div>
         <div class="modal-footer border-0 pt-0">
-          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Keep</button>
+          <button type="button" class="btn btn-light px-3" data-bs-dismiss="modal">Keep</button>
           <button type="button" class="btn btn-danger px-3" id="cmConfirmBtn">Confirm</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Minimal Footer -->
+  <!-- Editorial Deep Aubergine-Forest Footer -->
   <footer class="cm-footer py-4 mt-5">
     <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 small">
       <div class="d-flex align-items-center gap-2">
-        <i class="bi bi-trophy-fill text-success"></i>
-        <strong class="text-white">CourtMate</strong>
-        <span>— Instant Sports Court Booking</span>
+        <i class="bi bi-grid-fill text-white"></i>
+        <strong class="text-white cm-serif fs-6">CourtMate</strong>
+        <span>— Curated Sports Court Booking</span>
       </div>
       <div class="d-flex gap-3">
         <a href="#!/" class="text-decoration-none text-light opacity-75">Home</a>

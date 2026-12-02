@@ -4,9 +4,9 @@ angular.module('courtmate').factory('ToastService', function ($q) {
     if (!container) return;
 
     const palette = {
-      success: { bg: 'text-bg-success', icon: 'bi-check-circle-fill' },
-      error: { bg: 'text-bg-danger', icon: 'bi-exclamation-triangle-fill' },
-      info: { bg: 'text-bg-dark', icon: 'bi-info-circle-fill' }
+      success: { bg: 'cm-toast-success', icon: 'bi-check-circle-fill' },
+      error: { bg: 'cm-toast-danger', icon: 'bi-exclamation-triangle-fill' },
+      info: { bg: 'cm-toast-info', icon: 'bi-info-circle-fill' }
     }[variant || 'info'];
 
     const el = document.createElement('div');

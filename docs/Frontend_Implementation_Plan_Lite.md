@@ -9,40 +9,39 @@
 ## 1. Visual Design System, Theme & Aesthetics
 
 ### 1.1 Design Personality
-**Athletic Minimalism (Clean Turf & Slate):** Inspired by modern booking platforms (Playo, Hudle, Airbnb), the interface avoids visual clutter and dated Bootstrap defaults. It pairs high-contrast neutral surfaces with crisp Emerald Turf greens, sharp tabular typography for prices and time slots, and subtle elevation shadows.
+**Editorial Botanical & Luxury Sport (`#15210D` Deep Forest + `#21002F` Deep Aubergine on Warm Cream `#F6F3EC`):** Pairs an airy linen canvas, crisp ivory cards, pill-shaped CTAs, and an arch-framed split hero with an editorial serif display font (`Playfair Display`) and crisp geometric UI typography (`Plus Jakarta Sans`).
 
 ### 1.2 Color Palette & Semantic Tokens
 
 | Token Role | Color Name | Hex / Value | Usage |
 |---|---|---|---|
-| **Primary Brand** | Turf Emerald | `#16A34A` | Primary CTAs, active nav indicators, available slots, focus rings |
-| **Primary Hover** | Deep Forest | `#15803D` | Button hover states, dark gradient accents, active link emphasis |
-| **Primary Soft Tint** | Mint Wash | `#ECFDF5` / `#DCFCE7` | Available slot idle tint, active status badges, hero pill badges |
-| **Dark Surface** | Midnight Slate | `#0F172A` | Top navigation bar, hero gradient backdrop, dark footer |
-| **Primary Heading** | Charcoal Ink | `#111827` | Page titles, court names, numeric KPI counters |
-| **Secondary Text** | Cool Slate | `#475569` / `#64748B` | Venue addresses, slot durations, metadata labels |
-| **Page Canvas** | Frost Gray | `#F8FAFC` | Main viewport background so pure white cards lift cleanly |
-| **Card Surface** | Pure White | `#FFFFFF` | Court cards, booking panels, tables, auth forms |
-| **Hairline Border** | Soft Mist | `#E2E8F0` | Card outlines, table dividers, form inputs |
-| **Accent / Highlight** | Court Amber | `#F59E0B` | Pending-approval badges, featured sport pills, highlight callouts |
-| **Success State** | Emerald | `#16A34A` on `#DCFCE7` | `confirmed` booking badge, `active` user/court badge |
-| **Warning State** | Amber Gold | `#B45309` on `#FEF3C7` | `pending` owner banner and badge |
-| **Danger State** | Crimson | `#DC2626` on `#FEE2E2` | `cancelled` / `blocked` / disabled badges, delete/block confirmations |
-| **Disabled / Past** | Muted Stone | `#94A3B8` on `#F1F5F9` | Booked or past slots (paired with lock/clock icons for colorblind accessibility) |
+| **Primary Brand** | Deep Forest Green | `#15210D` | Primary pill CTAs, active tabs, headings, logo mark, focus accents |
+| **Primary Hover** | Rich Canopy | `#243817` | Button hover states and subtle depth elevation |
+| **Secondary Accent** | Deep Aubergine Purple | `#21002F` | Selected slots, price tags, hero italic highlights, editorial badges |
+| **Soft Botanical Tint** | Sage Mint | `#E3EBDD` / `#EFF4EB` | Available slot idle tint, active nav pills, success badges |
+| **Soft Aubergine Tint** | Pale Lavender | `#F3EBF7` | Hero micro-badge, active role cards, secondary highlights |
+| **Page Canvas** | Warm Cream Linen | `#F6F3EC` | Main viewport background & translucent sticky navbar |
+| **Card Surface** | Crisp Ivory / White | `#FFFFFF` / `#FCFBF8` | Court cards, booking panels, tables, auth forms |
+| **Hairline Border** | Warm Stone | `#E4DED1` | Card outlines, table dividers, form inputs |
+| **Secondary Text** | Olive Slate | `#585C52` / `#73776C` | Venue addresses, slot durations, metadata labels |
+| **Success State** | Forest Sage | `#15210D` on `#E3EBDD` | `confirmed` booking badge, `active` user/court badge |
+| **Warning State** | Ochre Gold | `#B45309` on `#FEF3C7` | `pending` owner banner and badge |
+| **Danger State** | Burgundy Crimson | `#9F1239` on `#FFE4E6` | `cancelled` / `blocked` / disabled badges, delete/block confirmations |
+| **Disabled / Past** | Warm Stone | `#9CA095` on `#EDE9DF` | Booked or past slots (paired with lock icons and strikethrough) |
 
 ### 1.3 Sport Category Pill Colors
-Each sport displayed on court cards receives a soft tinted pill so players scan listings effortlessly:
-- **Badminton**: Sky Blue tint (`#E0F2FE` / `#0369A1`)
-- **Tennis**: Lime Emerald tint (`#DCFCE7` / `#15803D`)
-- **Football**: Deep Turf tint (`#D1FAE5` / `#065F46`)
-- **Cricket**: Warm Amber tint (`#FEF3C7` / `#B45309`)
-- **Basketball**: Sunset Orange tint (`#FFEDD5` / `#C2410C`)
-- **Table Tennis / Squash / Other**: Indigo / Teal / Neutral Slate tints
+Each sport displayed on court cards receives a soft editorial pill harmonized with the Warm Cream canvas:
+- **Badminton**: Slate Blue tint (`#E8EEF6` / `#1E3A5F`)
+- **Tennis**: Botanical Sage tint (`#E3EBDD` / `#15210D`)
+- **Football**: Deep Canopy tint (`#DCE8DE` / `#1A3B24`)
+- **Cricket**: Warm Ochre tint (`#F8EED8` / `#78420C`)
+- **Basketball**: Terracotta tint (`#F9E6DC` / `#8C2D12`)
+- **Table Tennis / Squash / Other**: Soft Aubergine (`#F3EBF7` / `#21002F`), Teal, and Warm Stone tints
 
 ### 1.4 Typography System (Google Fonts)
-- **Headings & Display (`Poppins` or `Plus Jakarta Sans`, weights 600–700)**: Tight tracking (`-0.02em`) on hero headlines, page titles, and stat card figures.
-- **Body & UI Controls (`Inter`, weights 400–600)**: Clean legibility across tables, badges, and slot labels.
-- **Tabular Figures (`tabular-nums`)**: Applied to all prices (`₹/hr`), time-slot windows (`18:00 – 19:00`), and KPI stat totals so numbers align cleanly across rows.
+- **Display & Page Headlines (`Playfair Display`, weights 600, 700, italic 600)**: Editorial serif contrast on hero display (`h1`, `h2`, `.cm-serif`) and avatar initials.
+- **UI, Cards, Forms & Controls (`Plus Jakarta Sans`, weights 400–700)**: Geometric clarity across court cards, booking tables, buttons, and slot pills.
+- **Tabular Figures (`tabular-nums`)**: Applied to all prices (`₹/hr`), time-slot windows (`18:00–19:00`), and KPI stat totals so numbers align cleanly across rows.
 
 ### 1.5 Professional Iconography (Bootstrap Icons 1.11.3)
 - **Brand & Navigation**: `bi-trophy-fill` (logo mark), `bi-compass` (Browse Courts), `bi-speedometer2` (Dashboard), `bi-person-circle` (Profile), `bi-box-arrow-right` (Logout).
@@ -59,8 +58,8 @@ All animations use **pure CSS3 transitions and `@keyframes`** (no extra animatio
 1. **Page View Transition**: Every `<ng-view>` mount triggers a smooth fade + upward settle (`opacity` + `8px` vertical slide over `220ms`, `cubic-bezier(0.16, 1, 0.3, 1)`).
 2. **Interactive Card Lift**: Court cards and KPI stat cards subtly elevate on hover (`-4px` Y-translate + soft shadow bloom over `200ms`); court card thumbnails perform a gentle `1.04x` zoom inside an `overflow: hidden` rounded frame.
 3. **Time-Slot Button Tactility**:
-   - **Available slot**: Crisp mint tint, `150ms` hover lift + emerald border highlight.
-   - **Selected slot**: Smooth transition to solid `#16A34A` fill with white text, subtle focus ring glow, and smooth reveal of the Booking Summary card.
+   - **Available slot**: Soft sage tint (`#EFF4EB`), `150ms` hover lift + Forest Green (`#15210D`) border highlight.
+   - **Selected slot**: Smooth transition to solid Deep Aubergine (`#21002F`) fill with warm ivory text, subtle focus ring glow, and smooth reveal of the Booking Summary card.
    - **Unavailable / Past slot**: Flat muted surface, zero hover transform, `cursor: not-allowed`, paired with a lock or past icon.
 4. **Skeleton Loading States**: Shimmering gradient placeholder cards on `/courts`, `/courts/:id`, and dashboards while API requests are in flight, preventing sudden layout shifts.
 5. **Feedback & Overlay Transitions**:

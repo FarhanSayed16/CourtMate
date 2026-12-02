@@ -68,7 +68,7 @@ async function seedData() {
       city: 'Bengaluru',
       description: 'Tournament PVC mat surface ideal for doubles practice and weekend leagues.',
       amenities: ['Parking', 'Floodlights', 'Drinking Water', 'Washrooms'],
-      image: 'https://images.unsplash.com/photo-1613918108466-292b78a8ef95?auto=format&fit=crop&w=900&q=80',
+      image: 'https://images.unsplash.com/photo-1626224583764-f87db24ac4ea?auto=format&fit=crop&w=900&q=80',
       pricePerHour: 500,
       openTime: '06:00',
       closeTime: '22:00',
