@@ -3,9 +3,16 @@ angular.module('courtmate').factory('AuthService', function ($http, $window, $lo
   const USER_KEY = 'cm_user';
   const RETURN_KEY = 'cm_return_url';
 
+  let cachedUser = null;
+  try {
+    cachedUser = JSON.parse($window.localStorage.getItem(USER_KEY) || 'null');
+  } catch (e) {
+    cachedUser = null;
+  }
+
   const saveSession = function (data) {
     $window.localStorage.setItem(TOKEN_KEY, data.token);
-    $window.localStorage.setItem(USER_KEY, JSON.stringify(data.user));
+    service.updateStoredUser(data.user);
   };
 
   const service = {
@@ -38,21 +45,22 @@ angular.module('courtmate').factory('AuthService', function ($http, $window, $lo
         return r.data.data;
       });
     },
-    logout: function () {
+    clearSession: function () {
+      cachedUser = null;
       $window.localStorage.removeItem(TOKEN_KEY);
       $window.localStorage.removeItem(USER_KEY);
+    },
+    logout: function () {
+      service.clearSession();
       $window.sessionStorage.removeItem(RETURN_KEY);
       $location.path('/login');
     },
     getUser: function () {
-      try {
-        return JSON.parse($window.localStorage.getItem(USER_KEY) || 'null');
-      } catch (e) {
-        return null;
-      }
+      return cachedUser;
     },
     updateStoredUser: function (user) {
-      $window.localStorage.setItem(USER_KEY, JSON.stringify(user));
+      cachedUser = user || null;
+      $window.localStorage.setItem(USER_KEY, JSON.stringify(cachedUser));
     },
     isLoggedIn: function () {
       return !!$window.localStorage.getItem(TOKEN_KEY);

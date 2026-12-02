@@ -78,6 +78,21 @@ h1, h2, h3, h4, h5, h6, .cm-display {
   --bs-btn-active-border-color: var(--cm-primary-dark);
 }
 
+.nav-pills {
+  --bs-nav-pills-link-active-bg: var(--cm-primary);
+  --bs-nav-pills-link-active-color: #fff;
+}
+
+.nav-pills .nav-link {
+  color: var(--cm-muted);
+  font-weight: 600;
+}
+
+.nav-pills .nav-link:hover {
+  color: var(--cm-primary-dark);
+  background-color: var(--cm-primary-tint);
+}
+
 .btn-primary:hover, .btn-primary:focus {
   background-color: var(--cm-primary-dark);
   border-color: var(--cm-primary-dark);
@@ -387,8 +402,8 @@ h1, h2, h3, h4, h5, h6, .cm-display {
 /* Toast notifications */
 .cm-toast-stack {
   position: fixed;
-  top: 76px;
-  right: 16px;
+  bottom: 20px;
+  right: 20px;
   z-index: 1085;
   display: flex;
   flex-direction: column;

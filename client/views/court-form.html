@@ -90,21 +90,21 @@
             </div>
             <div class="col-sm-6 col-md-3">
               <label class="form-label small fw-medium">Open Time *</label>
-              <select class="form-select tabular-nums" ng-model="form.openTime" ng-options="t for t in timeOptions" required></select>
+              <select class="form-select tabular-nums" ng-model="form.openTime" ng-options="t for t in timeOptions" ng-change="updatePreview()" required></select>
             </div>
             <div class="col-sm-6 col-md-3">
               <label class="form-label small fw-medium">Close Time *</label>
-              <select class="form-select tabular-nums" ng-model="form.closeTime" ng-options="t for t in timeOptions" required></select>
+              <select class="form-select tabular-nums" ng-model="form.closeTime" ng-options="t for t in timeOptions" ng-change="updatePreview()" required></select>
             </div>
             <div class="col-sm-6 col-md-3">
               <label class="form-label small fw-medium">Slot Length *</label>
-              <select class="form-select tabular-nums" ng-model="form.slotDuration" ng-options="d as (d + ' mins') for d in durations" required></select>
+              <select class="form-select tabular-nums" ng-model="form.slotDuration" ng-options="d as (d + ' mins') for d in durations" ng-change="updatePreview()" required></select>
             </div>
           </div>
 
-          <div class="alert py-2 small mb-4" ng-class="slotPreview().valid ? 'alert-success' : 'alert-warning'">
-            <i class="bi me-1" ng-class="slotPreview().valid ? 'bi-clock-history' : 'bi-exclamation-triangle'"></i>
-            {{ slotPreview().message }}
+          <div class="alert py-2 small mb-4" ng-class="preview.valid ? 'alert-success' : 'alert-warning'">
+            <i class="bi me-1" ng-class="preview.valid ? 'bi-clock-history' : 'bi-exclamation-triangle'"></i>
+            {{ preview.message }}
           </div>
 
           <div class="d-flex justify-content-end gap-2">

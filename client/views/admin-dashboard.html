@@ -63,12 +63,12 @@
     <div class="p-3 border-bottom bg-white d-flex flex-wrap gap-2 align-items-center justify-content-between">
       <h6 class="fw-bold mb-0">Registered Users</h6>
       <div class="d-flex gap-2">
-        <select class="form-select form-select-sm" ng-model="userFilters.role" ng-change="loadUsers()">
+        <select class="form-select form-select-sm" style="min-width:120px;" ng-model="userFilters.role" ng-change="loadUsers()">
           <option value="">All Roles</option>
           <option value="player">Players</option>
           <option value="owner">Owners</option>
         </select>
-        <select class="form-select form-select-sm" ng-model="userFilters.status" ng-change="loadUsers()">
+        <select class="form-select form-select-sm" style="min-width:136px;" ng-model="userFilters.status" ng-change="loadUsers()">
           <option value="">All Statuses</option>
           <option value="active">Active</option>
           <option value="pending">Pending</option>

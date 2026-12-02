@@ -56,10 +56,13 @@ angular.module('courtmate').controller('CourtFormCtrl', function (
     }
   };
 
-  $scope.slotPreview = function () {
+  $scope.preview = { valid: true, message: '' };
+
+  $scope.updatePreview = function () {
     const rx = /^([01]\d|2[0-3]):[0-5]\d$/;
     if (!rx.test($scope.form.openTime || '') || !rx.test($scope.form.closeTime || '')) {
-      return { valid: false, message: 'Enter valid 24-hour times (HH:mm).' };
+      $scope.preview = { valid: false, message: 'Enter valid 24-hour times (HH:mm).' };
+      return $scope.preview;
     }
     const toMin = function (t) {
       const parts = t.split(':').map(Number);
@@ -69,23 +72,28 @@ angular.module('courtmate').controller('CourtFormCtrl', function (
     const close = toMin($scope.form.closeTime);
     const dur = Number($scope.form.slotDuration) || 60;
     if (close <= open) {
-      return { valid: false, message: 'Closing time must be after opening time.' };
+      $scope.preview = { valid: false, message: 'Closing time must be after opening time.' };
+      return $scope.preview;
     }
     const count = Math.floor((close - open) / dur);
     if (count < 1) {
-      return { valid: false, message: 'Operating hours must fit at least one slot.' };
+      $scope.preview = { valid: false, message: 'Operating hours must fit at least one slot.' };
+      return $scope.preview;
     }
     const firstEndMin = open + dur;
     const firstEnd = String(Math.floor(firstEndMin / 60)).padStart(2, '0') + ':' + String(firstEndMin % 60).padStart(2, '0');
-    return {
+    $scope.preview = {
       valid: true,
       message: 'Generates ' + count + ' daily slots (first slot ' + $scope.form.openTime + ' - ' + firstEnd + ').'
     };
+    return $scope.preview;
   };
+
+  $scope.updatePreview();
 
   $scope.submit = function () {
     $scope.error = '';
-    const preview = $scope.slotPreview();
+    const preview = $scope.updatePreview();
     if (!preview.valid) {
       $scope.error = preview.message;
       return;
@@ -165,6 +173,7 @@ angular.module('courtmate').controller('CourtFormCtrl', function (
           closeTime: match.closeTime || '22:00',
           slotDuration: match.slotDuration || 60
         };
+        $scope.updatePreview();
       })
       .catch(function () {
         ToastService.error('Failed to load court details.');

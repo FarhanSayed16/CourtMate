@@ -14,19 +14,19 @@
     <div class="col-4">
       <div class="cm-card cm-stat-card p-3">
         <div class="small text-muted">Total</div>
-        <div class="h4 fw-bold mb-0 tabular-nums">{{ counts().total }}</div>
+        <div class="h4 fw-bold mb-0 tabular-nums">{{ stats.total }}</div>
       </div>
     </div>
     <div class="col-4">
       <div class="cm-card cm-stat-card p-3">
         <div class="small text-muted">Upcoming</div>
-        <div class="h4 fw-bold text-success mb-0 tabular-nums">{{ counts().upcoming }}</div>
+        <div class="h4 fw-bold text-success mb-0 tabular-nums">{{ stats.upcoming }}</div>
       </div>
     </div>
     <div class="col-4">
       <div class="cm-card cm-stat-card p-3">
         <div class="small text-muted">Cancelled</div>
-        <div class="h4 fw-bold text-danger mb-0 tabular-nums">{{ counts().cancelled }}</div>
+        <div class="h4 fw-bold text-danger mb-0 tabular-nums">{{ stats.cancelled }}</div>
       </div>
     </div>
   </div>
@@ -34,13 +34,13 @@
   <!-- Filter Tabs -->
   <ul class="nav nav-pills mb-3 gap-2">
     <li class="nav-item">
-      <button type="button" class="nav-link" ng-class="{ active: tab === 'upcoming' }" ng-click="tab = 'upcoming'">Upcoming</button>
+      <button type="button" class="nav-link" ng-class="{ active: tab === 'upcoming' }" ng-click="setTab('upcoming')">Upcoming</button>
     </li>
     <li class="nav-item">
-      <button type="button" class="nav-link" ng-class="{ active: tab === 'past' }" ng-click="tab = 'past'">Past &amp; Cancelled</button>
+      <button type="button" class="nav-link" ng-class="{ active: tab === 'past' }" ng-click="setTab('past')">Past &amp; Cancelled</button>
     </li>
     <li class="nav-item">
-      <button type="button" class="nav-link" ng-class="{ active: tab === 'all' }" ng-click="tab = 'all'">All</button>
+      <button type="button" class="nav-link" ng-class="{ active: tab === 'all' }" ng-click="setTab('all')">All</button>
     </li>
   </ul>
 
@@ -50,7 +50,7 @@
   </div>
 
   <!-- Bookings Table -->
-  <div class="cm-card overflow-hidden" ng-if="!loading && filteredBookings().length">
+  <div class="cm-card overflow-hidden" ng-if="!loading && filteredList.length">
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
         <thead class="table-light small text-uppercase text-muted">
@@ -65,7 +65,7 @@
           </tr>
         </thead>
         <tbody>
-          <tr ng-repeat="b in filteredBookings()">
+          <tr ng-repeat="b in filteredList track by b._id">
             <td>
               <div class="fw-semibold">{{ b.courtName }}</div>
               <div class="small text-muted">{{ b.venueName }} · {{ b.city }}</div>
@@ -93,7 +93,7 @@
   </div>
 
   <!-- Empty state -->
-  <div class="cm-card p-5 text-center" ng-if="!loading && !filteredBookings().length">
+  <div class="cm-card p-5 text-center" ng-if="!loading && !filteredList.length">
     <i class="bi bi-calendar-x fs-1 text-muted d-block mb-2"></i>
     <h5 class="fw-bold">No bookings in this view</h5>
     <p class="text-muted mb-3">Ready for a match? Browse available courts nearby.</p>

@@ -263,29 +263,29 @@
 ### Phase 20: End-to-End Concurrency & Security Testing
 - **Sub-phase 20.1 — Double-Booking & Rebook Verification (Live MongoDB Required)**
   - [x] Verified concurrent simultaneous `POST /api/bookings` race (`Promise.all`) returns one `201` and one `409`, plus cancel-then-rebook `200` → `201`, via `npm run test:integration`.
-  - [ ] Manually verify simultaneous browser click + UI muted slot refresh across two live browser windows.
+  - [x] Verified simultaneous 2-browser booking conflict (`409` toast + automatic slot-grid refresh turning the slot disabled) and UI cancel-then-rebook via Playwright Chrome E2E.
 - **Sub-phase 20.2 — Security & Access Boundary Audit (Live MongoDB Required)**
-  - [ ] Manually test guest/wrong-role redirects across all protected browser routes (`/player`, `/owner`, `/admin`, `/profile`).
-  - [x] Verified blocked user live `403` JWT revocation, blocked login `403`, and non-admin escalation rejection via `npm run test:integration`.
-- **Phase 20 Checkpoint:** Automated unit/HTTP (`11/11`) and 23-endpoint integration (`4/4`) suites pass; interactive browser click-through awaits Chrome remote debugging or manual Atlas run.
+  - [x] Verified browser route guards (`/#!/admin` redirecting logged-in player to `/#!/player`) and `cmFallback` SVG replacement in Chrome E2E.
+  - [x] Verified blocked user live `403` revocation (both API integration and browser auto-logout to `/#!/login`), blocked login `403` alert, and non-admin escalation rejection.
+- **Phase 20 Checkpoint:** Unit/HTTP (`11/11`), 23-endpoint API integration (`4/4`), and full 2-browser E2E concurrency/security flows all passed.
 
 ### Phase 21: Responsive Layout, UX Polish & Browser Console Audit
 - **Sub-phase 21.1 — Responsive Breakpoint Testing**
   - [x] Visually verified public views (`home`, `courts`, `court-detail`, `login`, `register`, `404`) via headless Chrome screenshots at `1280px`, `768px`, and `375px`, and verified rendered AngularJS DOM without unrendered `{{}}` tags.
-  - [ ] Inspect authenticated dashboard views (`player`, `owner`, `court-form`, `admin`, `profile`) interactively at `375px`, `768px`, and `1280px`.
+  - [x] Verified authenticated dashboard views (`player`, `owner`, `court-form`, `admin`, `profile`) at `1280px`, `768px`, and `375px` (`scrollWidth <= innerWidth`, mobile navbar toggle working) in Chrome E2E.
 - **Sub-phase 21.2 — Final UI & Error Sweep**
-  - [ ] Verify interactive spinners, toast notifications, confirmation modals, and zero console errors across authenticated dashboards in a live browser session.
-- **Phase 21 Checkpoint:** Public and responsive screenshots verified; interactive authenticated dashboard sweep pending.
+  - [x] Verified spinners, skeletons, toast notifications, confirmation modals, image `onerror` fallback, fixed `$rootScope:infdig` via cached user reference, and confirmed zero unexpected browser console or page errors.
+- **Phase 21 Checkpoint:** All views, modals, toasts, responsive breakpoints, and browser console checks passed cleanly.
 
 ### Phase 22: Diagrams, Screenshots & `README.md`
 - **Sub-phase 22.1 — Architecture & Visual Artifacts**
   - [x] Export clean ER diagram (`docs/er-diagram.png`) covering the 3 collections and partial index.
   - [x] Export System Architecture diagram (`docs/architecture.png`) showing AngularJS ↔ Express ↔ JWT/RBAC ↔ MongoDB.
   - [x] Capture polished public & responsive screenshots into `docs/screenshots/` (`home-desktop`, `courts-desktop`, `courts-tablet-768`, `courts-mobile-375`, `court-detail`, `login`, `register`, `page-404`).
-  - [ ] Capture authenticated dashboard screenshots (`player-dashboard`, `owner-dashboard`, `admin-dashboard`) once logged in live.
+  - [x] Capture authenticated dashboard screenshots (`player-dashboard`, `owner-dashboard`, `court-form`, `admin-dashboard`, `profile`) into `docs/screenshots/` and visually inspect them.
 - **Sub-phase 22.2 — Comprehensive `README.md`**
   - [x] Write root `README.md` covering problem statement, Lite feature list, tech stack, setup & seed instructions, `.env.example` reference, 23-endpoint API table, test instructions, and double-booking highlight.
-- **Phase 22 Checkpoint:** `README.md`, ER/Architecture diagrams, and 8 UI screenshots are complete.
+- **Phase 22 Checkpoint:** `README.md`, ER/Architecture diagrams, and all 13 UI screenshots are complete.
 
 ### Phase 23: Demo Dataset Reset & Live Rehearsal
 - **Sub-phase 23.1 — Fresh Re-Seed & 5-Minute Script Rehearsal (Run Twice)**
