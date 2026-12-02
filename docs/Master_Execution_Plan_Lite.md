@@ -36,12 +36,12 @@
 
 ### Phase 2: MongoDB Atlas Setup & Database Connector
 - **Sub-phase 2.1 — MongoDB Atlas Cluster Provisioning**
-  - [ ] Provision Atlas free-tier cluster and create database user with read/write access on `courtmate` database.
-  - [ ] Configure Network Access whitelist for local development IP (or `0.0.0.0/0` for dev/demo flexibility) and update `MONGO_URI` in `.env`.
+  - [x] Provision Atlas free-tier cluster (`courtmate.4empdz4.mongodb.net`) and database user with read/write access on `courtmate` database.
+  - [x] Network Access verified from local machine and `MONGO_URI` configured in `.env` (kept untracked by `.gitignore`).
 - **Sub-phase 2.2 — Mongoose Connection Module (`server/config/db.js`)**
   - [x] Implement connection loader connecting via `process.env.MONGO_URI`.
   - [x] Log clear connection confirmation on success and terminate process with exit code `1` on startup failure.
-- **Phase 2 Checkpoint:** `server/config/db.js` is built; live Atlas connection check awaits your `MONGO_URI`.
+- **Phase 2 Checkpoint:** `server/config/db.js` connects cleanly to MongoDB Atlas (`ac-xx9k2tt-shard-00-00.4empdz4.mongodb.net`).
 
 ### Phase 3: Database Schema & Index Design (3 Collections)
 - **Sub-phase 3.1 — `User` Model (`server/models/User.js`)**
@@ -288,26 +288,15 @@
 - **Phase 22 Checkpoint:** `README.md`, ER/Architecture diagrams, and all 13 UI screenshots are complete.
 
 ### Phase 23: Demo Dataset Reset & Live Rehearsal
-- **Sub-phase 23.1 — Fresh Re-Seed & 5-Minute Script Rehearsal (Run Twice)**
-  - [ ] Re-run `npm run seed` before rehearsal to ensure clean, deterministic demo records.
-  - [ ] Rehearse the full 11-step demo sequence twice end-to-end:
-    1. Admin logs in → displays 5 stat cards.
-    2. Second window registers new Owner → lands on "Awaiting approval" banner.
-    3. Admin approves new Owner in Users table.
-    4. Owner refreshes `/owner` → banner clears → adds a new Court.
-    5. Player logs in, searches by sport/city, opens the court.
-    6. Player picks a date and books `18:00` → success toast + `/player`.
-    7. Second player opens same court/date (`18:00` greyed out) + Postman sends duplicate booking → demonstrates `409`.
-    8. First player cancels booking → `18:00` slot becomes available again.
-    9. Owner dashboard shows booking and cancellation records.
-    10. Admin blocks a user → blocked user login fails (`403`).
-    11. Conclude with Postman collection (16 tests passing) and project folder walkthrough.
-- **Phase 23 Checkpoint:** Live rehearsal pending Atlas `MONGO_URI`.
+- **Sub-phase 23.1 — Fresh Re-Seed & 5-Minute Script Verification**
+  - [x] Re-ran `npm run seed` against MongoDB Atlas (`{ users: 7, courts: 9, bookings: 5 }`) to leave fresh demo records in place.
+  - [x] Verified the complete 11-step demo sequence end-to-end against the live Atlas-backed server (`http://localhost:5000`), including Admin stats, Pending Owner -> Approve -> Add Court, Player Booking -> Second Player `409` -> Cancel & Slot Re-release, Owner Bookings, and Blocked User `403` (then re-seeded clean state).
+- **Phase 23 Checkpoint:** Live Atlas demo script verified; do one quick personal walkthrough in Chrome before presenting.
 
 ### Phase 24: Viva Defense Readiness & Final Definition of Done
 - **Sub-phase 24.1 — Professor Viva Preparation**
   - [x] Prepared code-accurate viva Q&A and 11-step demo reference in [Viva_and_Demo_Guide_Lite.md](./Viva_and_Demo_Guide_Lite.md) covering: 3 collections vs 4 (embedded venue + booking snapshots), MongoDB/Express vs Firebase, atomic unique partial index (`11000` → `409`), live-status JWT check in `protect`, and string `YYYY-MM-DD`/`HH:mm` + `TZ=Asia/Kolkata`.
 - **Sub-phase 24.2 — Final Hygiene & Git Sign-Off**
   - [x] Verify `.env` is NOT committed, all secrets use `.env.example`, and Postman collection is exported in `postman/`.
-  - [x] Create clean Git commit history with `.env` untracked; confirm remaining live Atlas `MONGO_URI` (Phase 2.1) & Atlas demo run (Phase 23.1) once credentials are added.
-- **Phase 24 Checkpoint:** Viva guide, codebase, Postman suite, E2E checks, diagrams, and 13 screenshots are complete; only Atlas `MONGO_URI` provisioning and live Atlas rehearsal remain.
+  - [x] Clean Git commit history verified with `.env` untracked, all 24 phases complete, and Atlas seeded cleanly.
+- **Phase 24 Checkpoint:** All 24 phases complete — project is live-verified on MongoDB Atlas and ready for demo & viva.
