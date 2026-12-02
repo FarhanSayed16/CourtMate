@@ -1,0 +1,76 @@
+<div class="cm-view-enter container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="cm-card p-4 p-md-5">
+        <div class="text-center mb-4">
+          <span class="cm-brand-mark mb-3"><i class="bi bi-person-plus-fill"></i></span>
+          <h2 class="h4 fw-bold mb-1">Create your CourtMate account</h2>
+          <p class="text-muted small mb-0">Choose how you want to use the platform</p>
+        </div>
+
+        <div class="alert alert-danger py-2 small" ng-if="error">
+          <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+        </div>
+
+        <form ng-submit="submitRegister()" novalidate>
+          <!-- Role selector cards -->
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <div class="cm-role-card text-center" ng-class="{ active: form.role === 'player' }" ng-click="setRole('player')">
+                <i class="bi bi-person-walking fs-4 text-success d-block mb-1"></i>
+                <div class="fw-semibold small">I'm a Player</div>
+                <div class="text-muted" style="font-size:0.75rem;">Instant court booking</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="cm-role-card text-center" ng-class="{ active: form.role === 'owner' }" ng-click="setRole('owner')">
+                <i class="bi bi-building-check fs-4 text-success d-block mb-1"></i>
+                <div class="fw-semibold small">I'm a Court Owner</div>
+                <div class="text-muted" style="font-size:0.75rem;">Requires admin approval</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label fw-medium small">Full Name</label>
+            <input type="text" class="form-control" ng-model="form.name" placeholder="Rahul Mehta" required>
+          </div>
+
+          <div class="row g-3 mb-3">
+            <div class="col-md-6">
+              <label class="form-label fw-medium small">Email Address</label>
+              <input type="email" class="form-control" ng-model="form.email" placeholder="rahul@mail.com" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-medium small">Phone Number</label>
+              <input type="tel" class="form-control" ng-model="form.phone" placeholder="9876543210">
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label fw-medium small">Password</label>
+            <div class="input-group">
+              <input ng-attr-type="{{ showPassword ? 'text' : 'password' }}" class="form-control"
+                     ng-model="form.password" placeholder="At least 6 characters" required>
+              <button class="btn btn-outline-secondary" type="button" ng-click="showPassword = !showPassword">
+                <i class="bi" ng-class="showPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+              </button>
+            </div>
+            <div class="form-text" ng-class="{ 'text-success': form.password.length >= 6 }">
+              {{ form.password.length >= 6 ? 'Password length looks good.' : 'Minimum 6 characters required.' }}
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100 py-2" ng-disabled="loading">
+            <span class="spinner-border spinner-border-sm me-2" ng-if="loading"></span>
+            {{ loading ? 'Creating account...' : 'Create Account' }}
+          </button>
+        </form>
+
+        <p class="text-center small text-muted mt-4 mb-0">
+          Already registered? <a href="#!/login" class="fw-semibold text-decoration-none">Log in</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

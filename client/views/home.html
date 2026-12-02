@@ -1,0 +1,152 @@
+<div class="cm-view-enter">
+  <!-- Hero Section -->
+  <section class="cm-hero py-5">
+    <div class="container py-lg-4">
+      <div class="row justify-content-center text-center">
+        <div class="col-lg-9">
+          <span class="cm-hero-pill mb-3">
+            <i class="bi bi-lightning-charge-fill"></i> Instant Slot Confirmation
+          </span>
+          <h1 class="display-5 fw-bold mb-3">Book Your Game. Play Without Calls.</h1>
+          <p class="lead text-light opacity-75 mb-4">
+            Discover top badminton, tennis, football, and cricket courts across your city. Check live slot availability and book in seconds.
+          </p>
+
+          <!-- Search Strip -->
+          <form class="cm-search-bar text-start" ng-submit="goSearch()">
+            <div class="row g-2 align-items-center">
+              <div class="col-md-6">
+                <div class="input-group">
+                  <span class="input-group-text bg-transparent border-0 text-muted"><i class="bi bi-search"></i></span>
+                  <input type="text" class="form-control border-0 shadow-none" ng-model="search.q"
+                         placeholder="Search venue, court, or city...">
+                </div>
+              </div>
+              <div class="col-md-4">
+                <select class="form-select border-0 bg-light" ng-model="search.sport">
+                  <option value="">All Sports</option>
+                  <option ng-repeat="s in sports" value="{{ s }}">{{ s }}</option>
+                </select>
+              </div>
+              <div class="col-md-2 d-grid">
+                <button type="submit" class="btn btn-primary py-2">Find Courts</button>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section class="py-5 bg-white border-bottom">
+    <div class="container">
+      <div class="row g-4 text-center">
+        <div class="col-md-4">
+          <div class="p-3">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                 style="width:52px;height:52px;background:var(--cm-primary-soft);color:var(--cm-primary);">
+              <i class="bi bi-search fs-4"></i>
+            </div>
+            <h5 class="fw-bold">1. Search Nearby Courts</h5>
+            <p class="text-muted small mb-0">Filter verified venues by sport, city, and hourly budget.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                 style="width:52px;height:52px;background:var(--cm-primary-soft);color:var(--cm-primary);">
+              <i class="bi bi-calendar3 fs-4"></i>
+            </div>
+            <h5 class="fw-bold">2. Pick a Live Time Slot</h5>
+            <p class="text-muted small mb-0">View real-time free and booked slots for any upcoming date.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="p-3">
+            <div class="d-inline-flex align-items-center justify-content-center rounded-circle mb-3"
+                 style="width:52px;height:52px;background:var(--cm-primary-soft);color:var(--cm-primary);">
+              <i class="bi bi-check-circle-fill fs-4"></i>
+            </div>
+            <h5 class="fw-bold">3. Confirm &amp; Play</h5>
+            <p class="text-muted small mb-0">Double-booking protection locks your slot instantaneously.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Courts -->
+  <section class="py-5">
+    <div class="container">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <h2 class="h3 fw-bold mb-1">Featured Courts</h2>
+          <p class="text-muted mb-0">Popular courts ready for booking right now</p>
+        </div>
+        <a href="#!/courts" class="btn btn-outline-primary btn-sm">
+          View All <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+
+      <!-- Loading skeletons -->
+      <div class="row g-4" ng-if="loading">
+        <div class="col-md-6 col-lg-4" ng-repeat="n in [1,2,3]">
+          <div class="cm-card p-3">
+            <div class="cm-skeleton mb-3" style="height:170px;"></div>
+            <div class="cm-skeleton mb-2" style="height:20px;width:65%;"></div>
+            <div class="cm-skeleton" style="height:16px;width:45%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Court cards -->
+      <div class="row g-4" ng-if="!loading && courts.length">
+        <div class="col-md-6 col-lg-4" ng-repeat="c in courts">
+          <div class="cm-card cm-court-card h-100 d-flex flex-column">
+            <div class="cm-court-thumb-wrap">
+              <img ng-src="{{ c.image || fallbackImage }}" cm-fallback alt="{{ c.name }}" class="cm-court-thumb">
+              <span class="cm-badge cm-sport-overlay {{ sportClass(c.sport) }}">{{ c.sport }}</span>
+              <span class="cm-price-badge tabular-nums">₹{{ c.pricePerHour }}/hr</span>
+            </div>
+            <div class="p-3 d-flex flex-column flex-grow-1">
+              <h5 class="fw-bold mb-1">{{ c.name }}</h5>
+              <div class="text-muted small mb-2">
+                <i class="bi bi-geo-alt-fill text-success me-1"></i>{{ c.venueName }} · {{ c.city }}
+              </div>
+              <div class="text-muted small mb-3 tabular-nums">
+                <i class="bi bi-clock me-1"></i>{{ c.openTime }} – {{ c.closeTime }} · {{ c.slotDuration }} min slots
+              </div>
+              <a ng-href="#!/courts/{{ c._id }}" class="btn btn-primary btn-sm mt-auto w-100">
+                View Slots &amp; Book
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cm-card p-5 text-center" ng-if="!loading && !courts.length">
+        <i class="bi bi-trophy fs-1 text-muted d-block mb-2"></i>
+        <h5 class="fw-bold">No courts listed yet</h5>
+        <p class="text-muted mb-3">Be the first venue owner to list a court on CourtMate.</p>
+        <a href="#!/register?role=owner" class="btn btn-primary">Register as Owner</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Owner CTA -->
+  <section class="pb-4">
+    <div class="container">
+      <div class="cm-card p-4 p-md-5 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
+           style="background: linear-gradient(135deg, #ecfdf5, #ffffff); border-color: #bbf7d0;">
+        <div>
+          <h4 class="fw-bold mb-1">Own a Sports Facility or Turf?</h4>
+          <p class="text-muted mb-0">List your courts, manage daily schedules, and eliminate manual phone bookings.</p>
+        </div>
+        <a href="#!/register?role=owner" class="btn btn-primary px-4 text-nowrap">
+          <i class="bi bi-building-add me-1"></i>List Your Court
+        </a>
+      </div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,106 @@
+<div class="cm-view-enter container py-4">
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Browse Sports Courts</h1>
+      <p class="text-muted mb-0 small">Filter by sport, city, or price and pick an available slot</p>
+    </div>
+    <span class="text-muted small fw-medium" ng-if="!loading">
+      Showing <strong>{{ courts.length }}</strong> active court{{ courts.length === 1 ? '' : 's' }}
+    </span>
+  </div>
+
+  <!-- Filter Bar -->
+  <form class="cm-card p-3 mb-4" ng-submit="loadCourts()">
+    <div class="row g-2 align-items-end">
+      <div class="col-12 col-lg-4">
+        <label class="form-label small fw-medium mb-1">Search</label>
+        <div class="input-group">
+          <span class="input-group-text bg-white"><i class="bi bi-search text-muted"></i></span>
+          <input type="text" class="form-control" ng-model="filters.q" placeholder="Court, venue, or street...">
+        </div>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small fw-medium mb-1">Sport</label>
+        <select class="form-select" ng-model="filters.sport" ng-change="loadCourts()">
+          <option value="">All Sports</option>
+          <option ng-repeat="s in sports" value="{{ s }}">{{ s }}</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small fw-medium mb-1">City</label>
+        <select class="form-select" ng-model="filters.city" ng-change="loadCourts()">
+          <option value="">All Cities</option>
+          <option ng-repeat="city in cities" value="{{ city }}">{{ city }}</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2">
+        <label class="form-label small fw-medium mb-1">Max Price</label>
+        <select class="form-select" ng-model="filters.maxPrice" ng-change="loadCourts()">
+          <option value="">Any Price</option>
+          <option value="500">Up to ₹500/hr</option>
+          <option value="800">Up to ₹800/hr</option>
+          <option value="1200">Up to ₹1200/hr</option>
+          <option value="1500">Up to ₹1500/hr</option>
+        </select>
+      </div>
+      <div class="col-6 col-md-3 col-lg-2 d-flex gap-2">
+        <button type="submit" class="btn btn-primary flex-grow-1">
+          <i class="bi bi-funnel me-1"></i>Search
+        </button>
+        <button type="button" class="btn btn-outline-secondary" ng-if="hasFilters()" ng-click="clearFilters()" title="Clear filters">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+    </div>
+  </form>
+
+  <!-- Loading Skeletons -->
+  <div class="row g-4" ng-if="loading">
+    <div class="col-md-6 col-lg-4" ng-repeat="n in [1,2,3,4,5,6]">
+      <div class="cm-card p-3">
+        <div class="cm-skeleton mb-3" style="height:175px;"></div>
+        <div class="cm-skeleton mb-2" style="height:20px;width:65%;"></div>
+        <div class="cm-skeleton mb-2" style="height:15px;width:85%;"></div>
+        <div class="cm-skeleton" style="height:34px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Court Cards Grid -->
+  <div class="row g-4" ng-if="!loading && courts.length">
+    <div class="col-md-6 col-lg-4" ng-repeat="c in courts">
+      <div class="cm-card cm-court-card h-100 d-flex flex-column">
+        <div class="cm-court-thumb-wrap">
+          <img ng-src="{{ c.image || fallbackImage }}" cm-fallback alt="{{ c.name }}" class="cm-court-thumb">
+          <span class="cm-badge cm-sport-overlay {{ sportClass(c.sport) }}">{{ c.sport }}</span>
+          <span class="cm-price-badge tabular-nums">₹{{ c.pricePerHour }}/hr</span>
+        </div>
+        <div class="p-3 d-flex flex-column flex-grow-1">
+          <h5 class="fw-bold mb-1">{{ c.name }}</h5>
+          <div class="text-muted small mb-1">
+            <i class="bi bi-geo-alt-fill text-success me-1"></i>{{ c.venueName }} · {{ c.city }}
+          </div>
+          <div class="text-muted small mb-2 text-truncate">{{ c.address }}</div>
+          <div class="d-flex flex-wrap gap-1 mb-3" ng-if="c.amenities && c.amenities.length">
+            <span class="cm-amenity-chip" ng-repeat="a in c.amenities | limitTo:3">{{ a }}</span>
+            <span class="cm-amenity-chip" ng-if="c.amenities.length > 3">+{{ c.amenities.length - 3 }}</span>
+          </div>
+          <div class="mt-auto pt-2 border-top d-flex justify-content-between align-items-center">
+            <span class="small text-muted tabular-nums">
+              <i class="bi bi-clock me-1"></i>{{ c.openTime }}–{{ c.closeTime }}
+            </span>
+            <a ng-href="#!/courts/{{ c._id }}" class="btn btn-primary btn-sm">View Slots &amp; Book</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="cm-card p-5 text-center" ng-if="!loading && !courts.length">
+    <i class="bi bi-search fs-1 text-muted d-block mb-2"></i>
+    <h5 class="fw-bold">No matching courts found</h5>
+    <p class="text-muted mb-3">Try broadening your sport, city, or price filter.</p>
+    <button type="button" class="btn btn-outline-primary" ng-click="clearFilters()" ng-if="hasFilters()">Reset Filters</button>
+  </div>
+</div>

@@ -1,0 +1,152 @@
+<div class="cm-view-enter container py-4">
+  <!-- Loading state -->
+  <div class="row g-4" ng-if="loadingCourt">
+    <div class="col-lg-7"><div class="cm-card p-3"><div class="cm-skeleton" style="height:360px;"></div></div></div>
+    <div class="col-lg-5"><div class="cm-card p-3"><div class="cm-skeleton" style="height:360px;"></div></div></div>
+  </div>
+
+  <!-- Not found state -->
+  <div class="cm-card p-5 text-center" ng-if="!loadingCourt && notFound">
+    <i class="bi bi-exclamation-diamond fs-1 text-muted d-block mb-2"></i>
+    <h4 class="fw-bold">Court not available</h4>
+    <p class="text-muted mb-3">This court may have been disabled or removed.</p>
+    <a href="#!/courts" class="btn btn-primary">Browse Other Courts</a>
+  </div>
+
+  <!-- Main Content -->
+  <div ng-if="!loadingCourt && court">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small">
+        <li class="breadcrumb-item"><a href="#!/courts" class="text-decoration-none">Courts</a></li>
+        <li class="breadcrumb-item">{{ court.city }}</li>
+        <li class="breadcrumb-item active">{{ court.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row g-4">
+      <!-- Left: Court Showcase -->
+      <div class="col-lg-7">
+        <div class="cm-card overflow-hidden">
+          <div class="cm-court-thumb-wrap" style="border-radius:0;">
+            <img ng-src="{{ court.image || fallbackImage }}" cm-fallback alt="{{ court.name }}" class="cm-court-thumb">
+            <span class="cm-badge cm-sport-overlay {{ sportClass(court.sport) }}">{{ court.sport }}</span>
+          </div>
+          <div class="p-4">
+            <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+              <div>
+                <h1 class="h3 fw-bold mb-1">{{ court.name }}</h1>
+                <div class="text-muted">
+                  <i class="bi bi-geo-alt-fill text-success me-1"></i>
+                  <strong>{{ court.venueName }}</strong> · {{ court.address }}, {{ court.city }}
+                </div>
+              </div>
+              <div class="ms-auto text-md-end">
+                <div class="h4 fw-bold text-success mb-0 tabular-nums">₹{{ court.pricePerHour }}<span class="fs-6 text-muted fw-normal">/hr</span></div>
+                <small class="text-muted" ng-if="court.owner">Managed by {{ court.owner.name }}</small>
+              </div>
+            </div>
+
+            <div class="row g-2 my-3 py-3 border-top border-bottom text-center">
+              <div class="col-4">
+                <div class="small text-muted">Hours</div>
+                <div class="fw-semibold tabular-nums">{{ court.openTime }} – {{ court.closeTime }}</div>
+              </div>
+              <div class="col-4 border-start border-end">
+                <div class="small text-muted">Slot Length</div>
+                <div class="fw-semibold tabular-nums">{{ court.slotDuration }} mins</div>
+              </div>
+              <div class="col-4">
+                <div class="small text-muted">Slot Price</div>
+                <div class="fw-semibold text-success tabular-nums">₹{{ slotPrice() }}</div>
+              </div>
+            </div>
+
+            <div class="mb-3" ng-if="court.description">
+              <h6 class="fw-bold mb-1">About This Court</h6>
+              <p class="text-muted mb-0">{{ court.description }}</p>
+            </div>
+
+            <div ng-if="court.amenities && court.amenities.length">
+              <h6 class="fw-bold mb-2">Amenities</h6>
+              <div class="d-flex flex-wrap gap-2">
+                <span class="cm-amenity-chip" ng-repeat="a in court.amenities">
+                  <i class="bi bi-check2-circle text-success"></i>{{ a }}
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Sticky Booking Console -->
+      <div class="col-lg-5">
+        <div class="cm-card p-4 cm-booking-panel">
+          <h5 class="fw-bold mb-3"><i class="bi bi-calendar-check text-success me-2"></i>Select Date &amp; Time Slot</h5>
+
+          <div class="mb-3">
+            <label class="form-label small fw-medium">Booking Date</label>
+            <input type="date" class="form-control tabular-nums" ng-model="dateObj" min="{{ today }}" ng-change="loadSlots()">
+          </div>
+
+          <div class="d-flex flex-wrap gap-3 small text-muted mb-3">
+            <span><i class="bi bi-square-fill text-success opacity-50 me-1"></i>Available</span>
+            <span><i class="bi bi-square-fill text-success me-1"></i>Selected</span>
+            <span><i class="bi bi-lock-fill text-secondary me-1"></i>Booked / Past</span>
+          </div>
+
+          <!-- Slot Skeletons -->
+          <div class="cm-slot-grid mb-3" ng-if="loadingSlots">
+            <div class="cm-skeleton" style="height:40px;" ng-repeat="n in [1,2,3,4,5,6]"></div>
+          </div>
+
+          <!-- Slot Grid -->
+          <div class="cm-slot-grid mb-3" ng-if="!loadingSlots && slots.length">
+            <button type="button"
+                    class="cm-slot-btn tabular-nums"
+                    ng-repeat="slot in slots"
+                    ng-disabled="!slot.available"
+                    ng-click="selectSlot(slot)"
+                    ng-class="{
+                      'cm-slot-selected': selectedSlot && selectedSlot.startTime === slot.startTime,
+                      'cm-slot-available': slot.available && (!selectedSlot || selectedSlot.startTime !== slot.startTime),
+                      'cm-slot-disabled': !slot.available
+                    }">
+              <i class="bi bi-lock-fill me-1" ng-if="!slot.available"></i>{{ slot.startTime }}–{{ slot.endTime }}
+            </button>
+          </div>
+
+          <div class="text-center text-muted small py-3" ng-if="!loadingSlots && !slots.length">
+            No bookable slots generated for this date.
+          </div>
+
+          <!-- Selected Slot Summary -->
+          <div class="cm-summary-box p-3 mb-3" ng-if="selectedSlot">
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted">Date</span>
+              <strong class="tabular-nums">{{ selectedDate }}</strong>
+            </div>
+            <div class="d-flex justify-content-between small mb-1">
+              <span class="text-muted">Time Slot</span>
+              <strong class="tabular-nums">{{ selectedSlot.startTime }} – {{ selectedSlot.endTime }}</strong>
+            </div>
+            <div class="d-flex justify-content-between pt-2 mt-2 border-top border-success-subtle">
+              <span class="fw-semibold">Total Payable</span>
+              <strong class="text-success fs-5 tabular-nums">₹{{ slotPrice() }}</strong>
+            </div>
+          </div>
+
+          <div class="alert alert-warning py-2 small mb-3" ng-if="user() && user().role !== 'player'">
+            <i class="bi bi-info-circle me-1"></i>Only player accounts can book courts.
+          </div>
+
+          <button type="button" class="btn btn-primary w-100 py-2"
+                  ng-disabled="!selectedSlot || bookingBusy || (user() && user().role !== 'player')"
+                  ng-click="confirmBooking()">
+            <span class="spinner-border spinner-border-sm me-2" ng-if="bookingBusy"></span>
+            {{ bookingBusy ? 'Confirming...' : (user() ? 'Confirm Booking' : 'Login & Confirm Booking') }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

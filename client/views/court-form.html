@@ -1,0 +1,122 @@
+<div class="cm-view-enter container py-4">
+  <div class="row justify-content-center">
+    <div class="col-lg-9">
+      <a href="#!/owner" class="text-decoration-none small fw-medium d-inline-block mb-3">
+        <i class="bi bi-arrow-left me-1"></i>Back to Owner Studio
+      </a>
+
+      <div class="alert alert-warning" ng-if="user() && user().status !== 'active'">
+        <i class="bi bi-lock me-1"></i>Your owner account is awaiting admin approval before you can create or edit courts.
+      </div>
+
+      <div class="cm-card p-4" ng-if="loading">
+        <div class="cm-skeleton mb-2" style="height:36px;" ng-repeat="n in [1,2,3,4]"></div>
+      </div>
+
+      <div class="cm-card p-4 p-md-5" ng-if="!loading">
+        <h1 class="h4 fw-bold mb-1">{{ isEdit ? 'Edit Court Listing' : 'Add New Court' }}</h1>
+        <p class="text-muted small mb-4">Provide accurate venue details, operating hours, and slot pricing.</p>
+
+        <div class="alert alert-danger py-2 small" ng-if="error">
+          <i class="bi bi-exclamation-circle me-1"></i>{{ error }}
+        </div>
+
+        <form ng-submit="submit()" novalidate>
+          <!-- Section 1: Court Info -->
+          <h6 class="fw-bold text-uppercase text-muted small mb-3">1. Court Details</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label small fw-medium">Court Name *</label>
+              <input type="text" class="form-control" ng-model="form.name" placeholder="e.g. Pro Wooden Court 1" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-medium">Sport *</label>
+              <select class="form-select" ng-model="form.sport" ng-options="s for s in sports" required></select>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-medium">Description</label>
+              <textarea class="form-control" rows="2" ng-model="form.description" placeholder="Surface type, lighting, indoor/outdoor details..."></textarea>
+            </div>
+          </div>
+
+          <!-- Section 2: Venue & Image -->
+          <h6 class="fw-bold text-uppercase text-muted small mb-3">2. Venue &amp; Location</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label small fw-medium">Venue Name *</label>
+              <input type="text" class="form-control" ng-model="form.venueName" placeholder="e.g. Smash Arena" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small fw-medium">City *</label>
+              <input type="text" class="form-control" ng-model="form.city" placeholder="e.g. Bengaluru" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label small fw-medium">Street Address *</label>
+              <input type="text" class="form-control" ng-model="form.address" placeholder="Full street address" required>
+            </div>
+            <div class="col-md-8">
+              <label class="form-label small fw-medium">Image URL (Optional)</label>
+              <input type="url" class="form-control" ng-model="form.image" placeholder="https://...">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label small fw-medium">Preview</label>
+              <div class="cm-court-thumb-wrap" style="border-radius:8px;">
+                <img ng-src="{{ form.image || fallbackImage }}" cm-fallback alt="Preview" class="cm-court-thumb">
+              </div>
+            </div>
+          </div>
+
+          <!-- Section 3: Amenities -->
+          <h6 class="fw-bold text-uppercase text-muted small mb-3">3. Amenities</h6>
+          <div class="mb-4">
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <button type="button" class="cm-chip-toggle"
+                      ng-repeat="a in commonAmenities"
+                      ng-class="{ selected: form.amenities.indexOf(a) >= 0 }"
+                      ng-click="toggleAmenity(a)">
+                <i class="bi me-1" ng-class="form.amenities.indexOf(a) >= 0 ? 'bi-check-lg' : 'bi-plus'"></i>{{ a }}
+              </button>
+            </div>
+            <input type="text" class="form-control form-control-sm" ng-model="form.customAmenities"
+                   placeholder="Other amenities (comma-separated, optional)">
+          </div>
+
+          <!-- Section 4: Pricing & Schedule -->
+          <h6 class="fw-bold text-uppercase text-muted small mb-3">4. Pricing &amp; Schedule</h6>
+          <div class="row g-3 mb-3">
+            <div class="col-sm-6 col-md-3">
+              <label class="form-label small fw-medium">Price / Hour (₹) *</label>
+              <input type="number" min="0" class="form-control tabular-nums" ng-model="form.pricePerHour" required>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <label class="form-label small fw-medium">Open Time *</label>
+              <select class="form-select tabular-nums" ng-model="form.openTime" ng-options="t for t in timeOptions" required></select>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <label class="form-label small fw-medium">Close Time *</label>
+              <select class="form-select tabular-nums" ng-model="form.closeTime" ng-options="t for t in timeOptions" required></select>
+            </div>
+            <div class="col-sm-6 col-md-3">
+              <label class="form-label small fw-medium">Slot Length *</label>
+              <select class="form-select tabular-nums" ng-model="form.slotDuration" ng-options="d as (d + ' mins') for d in durations" required></select>
+            </div>
+          </div>
+
+          <div class="alert py-2 small mb-4" ng-class="slotPreview().valid ? 'alert-success' : 'alert-warning'">
+            <i class="bi me-1" ng-class="slotPreview().valid ? 'bi-clock-history' : 'bi-exclamation-triangle'"></i>
+            {{ slotPreview().message }}
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            <a href="#!/owner" class="btn btn-light">Cancel</a>
+            <button type="submit" class="btn btn-primary px-4"
+                    ng-disabled="saving || (user() && user().status !== 'active')">
+              <span class="spinner-border spinner-border-sm me-2" ng-if="saving"></span>
+              {{ saving ? 'Saving...' : (isEdit ? 'Save Changes' : 'Create Court') }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

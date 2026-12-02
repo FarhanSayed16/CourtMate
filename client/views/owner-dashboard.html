@@ -1,0 +1,164 @@
+<div class="cm-view-enter container py-4">
+  <!-- Pending Approval Banner -->
+  <div class="alert alert-warning border-warning d-flex align-items-center gap-3 mb-4" ng-if="user() && user().status === 'pending'">
+    <i class="bi bi-hourglass-split fs-3 text-warning-emphasis"></i>
+    <div>
+      <h6 class="fw-bold mb-1">Account Awaiting Admin Approval</h6>
+      <p class="small mb-0">
+        Your owner registration is under review. Once the admin approves your account, refresh this page to add and edit courts.
+      </p>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2 mb-4">
+    <div>
+      <h1 class="h3 fw-bold mb-1">Owner Studio</h1>
+      <p class="text-muted small mb-0">Manage your court listings and incoming player bookings</p>
+    </div>
+    <div>
+      <a href="#!/owner/courts/new" class="btn btn-primary btn-sm" ng-if="user() && user().status === 'active'">
+        <i class="bi bi-plus-lg me-1"></i>Add New Court
+      </a>
+      <button type="button" class="btn btn-secondary btn-sm" disabled
+              ng-if="!user() || user().status !== 'active'" title="Admin approval required">
+        <i class="bi bi-lock me-1"></i>Add New Court
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats strip -->
+  <div class="row g-3 mb-4">
+    <div class="col-4">
+      <div class="cm-card cm-stat-card p-3">
+        <div class="small text-muted">My Courts</div>
+        <div class="h4 fw-bold mb-0 tabular-nums">{{ courts.length }}</div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="cm-card cm-stat-card p-3">
+        <div class="small text-muted">Active Listings</div>
+        <div class="h4 fw-bold text-success mb-0 tabular-nums">{{ activeCourtsCount() }}</div>
+      </div>
+    </div>
+    <div class="col-4">
+      <div class="cm-card cm-stat-card p-3">
+        <div class="small text-muted">Bookings Shown</div>
+        <div class="h4 fw-bold mb-0 tabular-nums">{{ bookings.length }}</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Skeletons -->
+  <div class="cm-card p-4 mb-4" ng-if="loading">
+    <div class="cm-skeleton mb-2" style="height:34px;" ng-repeat="n in [1,2,3]"></div>
+  </div>
+
+  <!-- My Courts Section -->
+  <div class="cm-card mb-4 overflow-hidden" ng-if="!loading">
+    <div class="p-3 border-bottom bg-white d-flex justify-content-between align-items-center">
+      <h5 class="fw-bold mb-0"><i class="bi bi-grid me-2 text-success"></i>My Courts</h5>
+    </div>
+
+    <div class="table-responsive" ng-if="courts.length">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light small text-uppercase text-muted">
+          <tr>
+            <th>Court &amp; Venue</th>
+            <th>Sport</th>
+            <th>Price / Hr</th>
+            <th>Schedule</th>
+            <th>Status</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="c in courts">
+            <td>
+              <div class="fw-semibold">{{ c.name }}</div>
+              <div class="small text-muted">{{ c.venueName }} · {{ c.city }}</div>
+            </td>
+            <td><span class="cm-badge {{ sportClass(c.sport) }}">{{ c.sport }}</span></td>
+            <td class="fw-semibold tabular-nums">₹{{ c.pricePerHour }}</td>
+            <td class="small tabular-nums">{{ c.openTime }}–{{ c.closeTime }} ({{ c.slotDuration }}m)</td>
+            <td>
+              <span class="cm-badge" ng-class="c.isActive ? 'cm-badge-active' : 'cm-badge-disabled'">
+                {{ c.isActive ? 'Active' : 'Disabled' }}
+              </span>
+            </td>
+            <td class="text-end text-nowrap">
+              <a ng-href="#!/owner/courts/{{ c._id }}/edit" class="btn btn-outline-primary btn-sm me-1"
+                 ng-if="user() && user().status === 'active'">
+                <i class="bi bi-pencil-square"></i> Edit
+              </a>
+              <button type="button" class="btn btn-outline-danger btn-sm" ng-click="deleteCourt(c)">
+                <i class="bi bi-trash3"></i> Delete
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="p-4 text-center text-muted" ng-if="!courts.length">
+      <i class="bi bi-building-add fs-2 d-block mb-2"></i>
+      <p class="mb-2">You haven't added any courts yet.</p>
+      <a href="#!/owner/courts/new" class="btn btn-primary btn-sm" ng-if="user() && user().status === 'active'">Add Your First Court</a>
+    </div>
+  </div>
+
+  <!-- Bookings on My Courts -->
+  <div class="cm-card overflow-hidden" ng-if="!loading">
+    <div class="p-3 border-bottom bg-white d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-2">
+      <h5 class="fw-bold mb-0"><i class="bi bi-calendar2-week me-2 text-success"></i>Bookings on My Courts</h5>
+      <div class="d-flex align-items-center gap-2">
+        <input type="date" class="form-control form-control-sm tabular-nums" ng-model="dateFilterObj" ng-change="filterBookings()">
+        <button type="button" class="btn btn-outline-secondary btn-sm text-nowrap" ng-if="dateFilterObj" ng-click="clearDateFilter()">
+          Show All
+        </button>
+      </div>
+    </div>
+
+    <div class="p-3 text-center text-muted small" ng-if="loadingBookings">Loading bookings...</div>
+
+    <div class="table-responsive" ng-if="!loadingBookings && bookings.length">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light small text-uppercase text-muted">
+          <tr>
+            <th>Date &amp; Time</th>
+            <th>Court</th>
+            <th>Player</th>
+            <th>Price</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr ng-repeat="b in bookings">
+            <td class="tabular-nums">
+              <div class="fw-semibold">{{ b.date }}</div>
+              <div class="small text-muted">{{ b.startTime }} – {{ b.endTime }}</div>
+            </td>
+            <td>
+              <div class="fw-medium">{{ b.courtName }}</div>
+              <div class="small text-muted">{{ b.sport }}</div>
+            </td>
+            <td>
+              <div>{{ b.player ? b.player.name : 'Player' }}</div>
+              <div class="small text-muted tabular-nums" ng-if="b.player && b.player.phone">{{ b.player.phone }}</div>
+            </td>
+            <td class="fw-semibold tabular-nums">₹{{ b.price }}</td>
+            <td>
+              <span class="cm-badge" ng-class="b.status === 'confirmed' ? 'cm-badge-confirmed' : 'cm-badge-cancelled'">
+                {{ b.status }}
+              </span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="p-4 text-center text-muted small" ng-if="!loadingBookings && !bookings.length">
+      No bookings found for the selected filter.
+    </div>
+  </div>
+</div>

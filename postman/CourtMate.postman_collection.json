@@ -1,0 +1,282 @@
+{
+  "info": {
+    "name": "CourtMate Lite API",
+    "description": "Complete 23-endpoint Postman collection for CourtMate Lite with role tokens and automated test assertions.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "playerToken", "value": "" },
+    { "key": "ownerToken", "value": "" },
+    { "key": "adminToken", "value": "" },
+    { "key": "courtId", "value": "" },
+    { "key": "bookingId", "value": "" },
+    { "key": "pendingOwnerId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register Player",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created 201', () => pm.response.to.have.status(201));", "const json = pm.response.json();", "if (json.data && json.data.token) pm.collectionVariables.set('playerToken', json.data.token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Player\",\n  \"email\": \"testplayer@mail.com\",\n  \"password\": \"Player@123\",\n  \"phone\": \"9876543219\",\n  \"role\": \"player\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Register Owner (Pending)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created 201', () => pm.response.to.have.status(201));", "const json = pm.response.json();", "if (json.data) { pm.collectionVariables.set('ownerToken', json.data.token); pm.collectionVariables.set('pendingOwnerId', json.data.user._id); }"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Owner\",\n  \"email\": \"testowner@mail.com\",\n  \"password\": \"Owner@123\",\n  \"phone\": \"9811111199\",\n  \"role\": \"owner\"\n}" },
+            "url": "{{baseUrl}}/auth/register"
+          }
+        },
+        {
+          "name": "Login Seeded Player",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK 200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('playerToken', pm.response.json().data.token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"rahul@mail.com\",\n  \"password\": \"Player@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Seeded Owner",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK 200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('ownerToken', pm.response.json().data.token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"arjun@courtmate.com\",\n  \"password\": \"Owner@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Login Admin",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK 200', () => pm.response.to.have.status(200));", "pm.collectionVariables.set('adminToken', pm.response.json().data.token);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"admin@courtmate.com\",\n  \"password\": \"Admin@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "Current User (/me)",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK 200', () => pm.response.to.have.status(200));"] } }],
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }],
+            "url": "{{baseUrl}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Profile",
+      "item": [
+        {
+          "name": "Get Profile",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }],
+            "url": "{{baseUrl}}/profile"
+          }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{playerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Rahul Mehta\",\n  \"phone\": \"9876543210\"\n}" },
+            "url": "{{baseUrl}}/profile"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Courts",
+      "item": [
+        {
+          "name": "List & Filter Courts",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('OK 200', () => pm.response.to.have.status(200));", "const list = pm.response.json().data;", "if (list.length) pm.collectionVariables.set('courtId', list[0]._id);"] } }],
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts?sport=Badminton&city=Bengaluru&maxPrice=1000"
+          }
+        },
+        {
+          "name": "Distinct Cities",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts/cities"
+          }
+        },
+        {
+          "name": "Get Court Detail",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts/{{courtId}}"
+          }
+        },
+        {
+          "name": "Get Court Slots",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/courts/{{courtId}}/slots?date=2026-12-10"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Owner",
+      "item": [
+        {
+          "name": "Create Court",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created 201', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('courtId', pm.response.json().data._id);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Postman Turf 1\",\n  \"sport\": \"Football\",\n  \"venueName\": \"Test Sports Park\",\n  \"address\": \"10 MG Road\",\n  \"city\": \"Bengaluru\",\n  \"pricePerHour\": 1200,\n  \"openTime\": \"06:00\",\n  \"closeTime\": \"22:00\",\n  \"slotDuration\": 60,\n  \"amenities\": [\"Parking\", \"Floodlights\"]\n}" },
+            "url": "{{baseUrl}}/owner/courts"
+          }
+        },
+        {
+          "name": "My Courts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/owner/courts"
+          }
+        },
+        {
+          "name": "Update Court",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{ownerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"pricePerHour\": 1350\n}" },
+            "url": "{{baseUrl}}/owner/courts/{{courtId}}"
+          }
+        },
+        {
+          "name": "Owner Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/owner/bookings"
+          }
+        },
+        {
+          "name": "Delete Court",
+          "request": {
+            "method": "DELETE",
+            "header": [{ "key": "Authorization", "value": "Bearer {{ownerToken}}" }],
+            "url": "{{baseUrl}}/owner/courts/{{courtId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "event": [{ "listen": "test", "script": { "type": "text/javascript", "exec": ["pm.test('Created 201 or Conflict 409', () => [201, 409].includes(pm.response.code));", "const json = pm.response.json();", "if (json.data && json.data._id) pm.collectionVariables.set('bookingId', json.data._id);"] } }],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Authorization", "value": "Bearer {{playerToken}}" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"courtId\": \"{{courtId}}\",\n  \"date\": \"2026-12-10\",\n  \"startTime\": \"18:00\"\n}" },
+            "url": "{{baseUrl}}/bookings"
+          }
+        },
+        {
+          "name": "My Bookings",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }],
+            "url": "{{baseUrl}}/bookings/my"
+          }
+        },
+        {
+          "name": "Cancel Booking",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{playerToken}}" }],
+            "url": "{{baseUrl}}/bookings/{{bookingId}}/cancel"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "List Users",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users"
+          }
+        },
+        {
+          "name": "Approve Pending Owner",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users/{{pendingOwnerId}}/approve"
+          }
+        },
+        {
+          "name": "Toggle Block User",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/users/{{pendingOwnerId}}/block"
+          }
+        },
+        {
+          "name": "List All Courts",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/courts"
+          }
+        },
+        {
+          "name": "Toggle Court Active",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/courts/{{courtId}}/toggle"
+          }
+        },
+        {
+          "name": "Platform Stats",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{adminToken}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        }
+      ]
+    }
+  ]
+}
