@@ -36,7 +36,7 @@ exports.createBooking = async (req, res, next) => {
       date,
       startTime: slot.startTime,
       endTime: slot.endTime,
-      price: (court.pricePerHour * court.slotDuration) / 60
+      price: Math.round((court.pricePerHour * court.slotDuration) / 60)
     });
 
     res.status(201).json({ success: true, data: booking });

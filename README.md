@@ -40,7 +40,7 @@ courtmate/
 │   └── tests/selfCheck.js      # Unit/middleware self-checks
 ├── client/
 │   ├── index.html              # App shell, navbar, toast stack, confirm modal
-│   ├── css/style.css           # Emerald/Slate design tokens & CSS3 animations
+│   ├── css/style.css           # Deep Aubergine, Deep Forest & Warm Cream design tokens + CSS3 animations
 │   └── js/                     # app.js · 6 services · 10 controllers · 11 HTML views + 404
 ├── postman/
 │   └── CourtMate.postman_collection.json
