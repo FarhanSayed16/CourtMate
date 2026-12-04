@@ -15,8 +15,19 @@ const formatOffsetDate = (daysOffset) => {
   return `${y}-${m}-${day}`;
 };
 
-/** Reset database and insert demo users, courts, and bookings. */
-async function seedData() {
+/** Insert starter demo data when DB is empty (or wipe & re-seed when reset=true). */
+async function seedData({ reset = false } = {}) {
+  if (!reset) {
+    const [existingUsers, existingCourts] = await Promise.all([
+      User.countDocuments(),
+      Court.countDocuments()
+    ]);
+    if (existingUsers > 0 || existingCourts > 0) {
+      await Promise.all([User.syncIndexes(), Court.syncIndexes(), Booking.syncIndexes()]);
+      return { skipped: true, users: existingUsers, courts: existingCourts };
+    }
+  }
+
   await Promise.all([
     User.deleteMany({}),
     Court.deleteMany({}),
@@ -268,10 +279,15 @@ async function seedData() {
 module.exports = { seedData };
 
 if (require.main === module) {
+  const reset = process.argv.includes('--reset');
   connectDB()
-    .then(seedData)
+    .then(() => seedData({ reset }))
     .then((summary) => {
-      console.log('Seed completed:', summary);
+      if (summary.skipped) {
+        console.log('Seed skipped (permanent Atlas data preserved). Pass --reset to re-seed:', summary);
+      } else {
+        console.log('Seed completed:', summary);
+      }
       return mongoose.disconnect();
     })
     .then(() => process.exit(0))

@@ -206,7 +206,7 @@ test('JWT signing/verifying round-trips cleanly', () => {
   assert.equal(decoded.id, 'abc123');
 });
 
-test('connectDB falls back to public DNS once on querySrv failure for SRV URIs', async () => {
+test('connectDB falls back to public DNS and DoH conversion on SRV lookup failure', async () => {
   const connectDB = require('../config/db');
   const origConnect = mongoose.connect;
   const origSetServers = dns.setServers;
@@ -219,13 +219,26 @@ test('connectDB falls back to public DNS once on querySrv failure for SRV URIs',
   mongoose.connect = async () => {
     calls += 1;
     if (calls === 1) throw new Error('querySrv ECONNREFUSED _mongodb._tcp.cluster.example.mongodb.net');
-    return { connection: { host: 'mock-shard.mongodb.net' } };
+    return { connection: { host: 'mock-shard.mongodb.net', name: 'courtmate' } };
   };
 
   try {
     await connectDB();
     assert.equal(calls, 2);
-    assert.deepEqual(switchedTo, ['8.8.8.8', '1.1.1.1']);
+    assert.deepEqual(switchedTo, ['8.8.8.8', '1.1.1.1', '9.9.9.9']);
+
+    const direct = await connectDB.srvToDirectUri(
+      'mongodb+srv://u:p%401@cluster.example.mongodb.net/courtmate?retryWrites=true',
+      async (_name, type) => (
+        type === 'SRV'
+          ? [{ data: '0 0 27017 shard-00.example.mongodb.net.' }, { data: '0 0 27017 shard-01.example.mongodb.net.' }]
+          : [{ data: '"authSource=admin&replicaSet=atlas-rs0"' }]
+      )
+    );
+    assert.equal(
+      direct,
+      'mongodb://u:p%401@shard-00.example.mongodb.net:27017,shard-01.example.mongodb.net:27017/courtmate?retryWrites=true&authSource=admin&replicaSet=atlas-rs0&tls=true'
+    );
   } finally {
     mongoose.connect = origConnect;
     dns.setServers = origSetServers;

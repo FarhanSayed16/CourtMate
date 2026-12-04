@@ -31,15 +31,21 @@ Then open in your browser:
 
 ---
 
-## 3. Reset / Re-Seed Fresh Demo Data
+## 3. Permanent Cloud Storage & Optional Reset
 
-Run this before every demo or after running integration tests to reset `users`, `courts`, and `bookings`:
+All accounts, courts, and bookings are saved **permanently on MongoDB Atlas** (`courtmate` database). You do **not** need to run `npm run seed` when starting the app (`npm run dev` / `npm start`), and `npm run seed` skips automatically if data already exists.
+
+Only pass `--reset` if you intentionally want to wipe everything back to starter demo data:
 
 ```powershell
+# Safe check (skips if permanent data already exists)
 npm run seed
+
+# Explicit factory reset ONLY (wipes users, courts, and bookings)
+npm run seed -- --reset
 ```
 
-### Seeded Demo Logins (All Use Password `Password123`)
+### Starter Logins (All Use Password `Password123`)
 | Role | Login ID (Email) | Password | Status |
 |---|---|---|---|
 | **Admin** | `admin@courtmate.com` | `Password123` | `active` |
@@ -55,14 +61,11 @@ npm run seed
 ## 4. Run Automated Tests
 
 ```powershell
-# Fast unit, middleware, and Express HTTP layer checks (11 tests)
+# Fast unit, middleware, and Express HTTP layer checks
 npm test
 
-# Full 23-endpoint & 409 double-booking test against MongoDB Atlas (4 suites)
+# Full 23-endpoint test suite (runs safely in isolated courtmate_test DB)
 npm run test:integration
-
-# Re-seed clean demo data after integration tests
-npm run seed
 ```
 
 ---

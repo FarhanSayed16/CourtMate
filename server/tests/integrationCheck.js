@@ -48,8 +48,9 @@ const api = async (method, path, { token, body } = {}) => {
 };
 
 test.before(async () => {
-  await connectDB();
-  await seedData();
+  // Run integration checks in an isolated test database so permanent Atlas data is never wiped.
+  await connectDB({ dbName: 'courtmate_test' });
+  await seedData({ reset: true });
   server = http.createServer(app);
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   base = `http://127.0.0.1:${server.address().port}/api`;
@@ -58,6 +59,9 @@ test.before(async () => {
 test.after(async () => {
   if (server) {
     await new Promise((resolve) => server.close(resolve));
+  }
+  if (mongoose.connection.readyState === 1 && mongoose.connection.name === 'courtmate_test') {
+    await mongoose.connection.dropDatabase();
   }
   await mongoose.disconnect();
 });
