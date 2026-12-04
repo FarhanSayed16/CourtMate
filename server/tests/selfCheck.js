@@ -4,6 +4,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const http = require('node:http');
 const jwt = require('jsonwebtoken');
+const dns = require('dns');
+const mongoose = require('mongoose');
 
 process.env.NODE_ENV = 'test';
 process.env.JWT_SECRET = process.env.JWT_SECRET || 'unit_secret';
@@ -202,4 +204,31 @@ test('JWT signing/verifying round-trips cleanly', () => {
   const token = jwt.sign({ id: 'abc123' }, process.env.JWT_SECRET, { expiresIn: '7d' });
   const decoded = jwt.verify(token, process.env.JWT_SECRET);
   assert.equal(decoded.id, 'abc123');
+});
+
+test('connectDB falls back to public DNS once on querySrv failure for SRV URIs', async () => {
+  const connectDB = require('../config/db');
+  const origConnect = mongoose.connect;
+  const origSetServers = dns.setServers;
+  const origUri = process.env.MONGO_URI;
+  let calls = 0;
+  let switchedTo = null;
+
+  process.env.MONGO_URI = 'mongodb+srv://user:pass@cluster.example.mongodb.net/courtmate';
+  dns.setServers = (servers) => { switchedTo = servers; };
+  mongoose.connect = async () => {
+    calls += 1;
+    if (calls === 1) throw new Error('querySrv ECONNREFUSED _mongodb._tcp.cluster.example.mongodb.net');
+    return { connection: { host: 'mock-shard.mongodb.net' } };
+  };
+
+  try {
+    await connectDB();
+    assert.equal(calls, 2);
+    assert.deepEqual(switchedTo, ['8.8.8.8', '1.1.1.1']);
+  } finally {
+    mongoose.connect = origConnect;
+    dns.setServers = origSetServers;
+    process.env.MONGO_URI = origUri;
+  }
 });
